@@ -454,6 +454,18 @@ img {
     font-size: 0.9rem;
 }
 
+.footer__admin-link {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.4);
+    transition: color var(--transition);
+}
+
+.footer__admin-link:hover {
+    color: rgba(255,255,255,0.8);
+}
+
 /* ===== MODAL ===== */
 .modal {
     display: none;
