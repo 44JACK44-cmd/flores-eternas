@@ -185,6 +185,12 @@
         );
         btnWhatsApp.href = getWhatsAppUrl(mensaje);
         mostrarPaso(pasoExito);
+        // Bounce the WA float button
+        if (waFloat) {
+            waFloat.style.animation = 'none';
+            waFloat.offsetHeight;
+            waFloat.style.animation = 'floatIn 0.5s ease, waBounce 0.6s ease 0.3s';
+        }
         pedidoForm.reset();
         btnConfirmarPedido.disabled = false;
         btnConfirmarPedido.textContent = 'Confirmar pedido';
@@ -269,6 +275,8 @@
                 document.querySelectorAll(`[data-categoria="${btn.dataset.categoria}"]`).forEach(b => b.classList.add('active'));
                 categoriaActual = btn.dataset.categoria;
                 filtrarYMostrar();
+                const grid = document.getElementById('productosGrid');
+                if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
             });
         });
         if (categoriaActual !== 'todos') {
@@ -313,7 +321,7 @@
         productos.forEach((producto, i) => {
             const card = document.createElement('div');
             card.className = 'producto-card reveal';
-            card.style.transitionDelay = `${i * 0.08}s`;
+            card.style.opacity = '0';
             const catName = producto.categoria ? producto.categoria.nombre : '';
             const stockClass = producto.stock <= 0 ? 'producto-card__stock--out' : (producto.stock <= 5 ? 'producto-card__stock--low' : '');
             const stockText = producto.stock <= 0 ? 'Agotado' : (producto.stock <= 5 ? `Solo quedan ${producto.stock}` : `${producto.stock} disponibles`);
@@ -355,9 +363,12 @@
             }
             productosGrid.appendChild(card);
         });
-        // Trigger reveal
+        // Staggered reveal
         requestAnimationFrame(() => {
-            document.querySelectorAll('.producto-card.reveal').forEach(el => el.classList.add('visible'));
+            document.querySelectorAll('.producto-card.reveal').forEach((el, i) => {
+                el.style.transition = `opacity 0.5s ease ${i * 0.06}s, transform 0.5s ease ${i * 0.06}s`;
+                el.classList.add('visible');
+            });
         });
     }
 

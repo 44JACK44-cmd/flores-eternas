@@ -9,7 +9,11 @@ window.onAdminReady = async function() {
         navBtns.forEach(b => b.classList.remove('active'));
         secciones.forEach(s => s.style.display = 'none');
         document.querySelector(`.admin__nav-btn[data-seccion="${nombre}"]`).classList.add('active');
-        document.getElementById(`seccion${nombre.charAt(0).toUpperCase() + nombre.slice(1)}`).style.display = 'block';
+        const seccion = document.getElementById(`seccion${nombre.charAt(0).toUpperCase() + nombre.slice(1)}`);
+        seccion.style.display = 'block';
+        seccion.style.animation = 'none';
+        seccion.offsetHeight;
+        seccion.style.animation = 'fadeInUp 0.4s ease';
     }
 
     navBtns.forEach(btn => {
@@ -33,6 +37,25 @@ window.onAdminReady = async function() {
         toast.className = `toast toast--${type}`;
         toast.style.display = 'block';
         setTimeout(() => { toast.style.display = 'none'; }, 3000);
+    }
+
+    // ============================================================
+    //  COUNTER ANIMATION
+    // ============================================================
+    function animateCounter(el, target) {
+        const start = parseInt(el.textContent) || 0;
+        const diff = target - start;
+        if (diff === 0) { el.textContent = target; return; }
+        const duration = 600;
+        const startTime = performance.now();
+        function step(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.round(start + diff * eased);
+            if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
     }
 
     // ============================================================
@@ -81,9 +104,9 @@ window.onAdminReady = async function() {
         const { data, error } = await supabaseClient.from('productos').select('*, categorias(id, nombre)').order('creado_en', { ascending: false });
         if (error) { tablaProductosBody.innerHTML = '<tr><td colspan="7" class="admin__tabla-loading">Error al cargar productos.</td></tr>'; return; }
         const productos = data || [];
-        statTotal.textContent = productos.length;
-        statActivos.textContent = productos.filter(p => p.activo).length;
-        statSinStock.textContent = productos.filter(p => p.stock === 0).length;
+        animateCounter(statTotal, productos.length);
+        animateCounter(statActivos, productos.filter(p => p.activo).length);
+        animateCounter(statSinStock, productos.filter(p => p.stock === 0).length);
         renderizarTabla(productos);
     }
 
@@ -213,10 +236,16 @@ window.onAdminReady = async function() {
         categoriasLista.innerHTML = '';
         cats.forEach(cat => {
             const li = document.createElement('li');
+            li.className = 'admin__categoria-item-wrapper';
+            const imgPreview = cat.imagen_url
+                ? `<img src="${cat.imagen_url}" alt="${cat.nombre}" class="admin__categoria-thumb">`
+                : `<span class="admin__categoria-thumb admin__categoria-thumb--empty">Sin imagen</span>`;
             li.innerHTML = `
                 <div class="admin__categoria-item">
+                    ${imgPreview}
                     <span class="admin__categoria-nombre">${cat.nombre}</span>
                     <div class="admin__categoria-actions">
+                        <button class="admin__categoria-img-btn" data-id="${cat.id}" title="Cambiar imagen">🖼</button>
                         <button class="admin__categoria-edit" data-id="${cat.id}" data-nombre="${cat.nombre}">Editar</button>
                         <button class="admin__categoria-delete" data-id="${cat.id}">&times;</button>
                     </div>
@@ -226,22 +255,47 @@ window.onAdminReady = async function() {
                     <button class="admin__categoria-save" data-id="${cat.id}">Guardar</button>
                     <button class="admin__categoria-cancel">Cancelar</button>
                 </div>
+                <input type="file" class="admin__categoria-file-input" data-id="${cat.id}" accept="image/*" style="display:none;">
             `;
 
-            // Editar
+            // Image button
+            li.querySelector('.admin__categoria-img-btn').addEventListener('click', () => {
+                li.querySelector('.admin__categoria-file-input').click();
+            });
+
+            // Image file change
+            li.querySelector('.admin__categoria-file-input').addEventListener('change', async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const thumbEl = li.querySelector('.admin__categoria-thumb');
+                thumbEl.textContent = 'Subiendo...';
+                thumbEl.classList.add('admin__categoria-thumb--uploading');
+                const url = await subirImagenStorage(file, 'categorias');
+                if (url) {
+                    await supabaseClient.from('categorias').update({ imagen_url: url }).eq('id', cat.id);
+                    showToast('Imagen actualizada.', 'success');
+                    await cargarCategoriasAdmin();
+                } else {
+                    thumbEl.textContent = cat.imagen_url ? '' : 'Sin imagen';
+                    thumbEl.classList.remove('admin__categoria-thumb--uploading');
+                    showToast('Error al subir imagen.', 'error');
+                }
+            });
+
+            // Edit
             li.querySelector('.admin__categoria-edit').addEventListener('click', () => {
                 li.querySelector('.admin__categoria-item').style.display = 'none';
                 li.querySelector('.admin__categoria-editar').style.display = 'flex';
                 li.querySelector('.admin__categoria-edit-input').focus();
             });
 
-            // Cancelar
+            // Cancel
             li.querySelector('.admin__categoria-cancel').addEventListener('click', () => {
                 li.querySelector('.admin__categoria-item').style.display = 'flex';
                 li.querySelector('.admin__categoria-editar').style.display = 'none';
             });
 
-            // Guardar
+            // Save
             li.querySelector('.admin__categoria-save').addEventListener('click', async () => {
                 const nuevoNombre = li.querySelector('.admin__categoria-edit-input').value.trim();
                 if (!nuevoNombre) return;
@@ -256,13 +310,13 @@ window.onAdminReady = async function() {
                 await cargarCategoriasAdmin();
             });
 
-            // Enter para guardar
+            // Enter to save
             li.querySelector('.admin__categoria-edit-input').addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') { e.preventDefault(); li.querySelector('.admin__categoria-save').click(); }
                 if (e.key === 'Escape') { li.querySelector('.admin__categoria-cancel').click(); }
             });
 
-            // Eliminar
+            // Delete
             li.querySelector('.admin__categoria-delete').addEventListener('click', async () => {
                 if (!confirm(`¿Eliminar "${cat.nombre}"?`)) return;
                 const { error } = await supabaseClient.from('categorias').delete().eq('id', cat.id);
@@ -303,7 +357,7 @@ window.onAdminReady = async function() {
         const { data, error } = await supabaseClient.from('pedidos').select('*').order('creado_en', { ascending: false });
         if (error) { tablaPedidosBody.innerHTML = '<tr><td colspan="8" class="admin__tabla-loading">Error al cargar pedidos.</td></tr>'; return; }
         const pedidos = data || [];
-        statPendientes.textContent = pedidos.filter(p => p.estado === 'pendiente').length;
+        animateCounter(statPendientes, pedidos.filter(p => p.estado === 'pendiente').length);
         renderizarPedidos(pedidos);
     }
 
