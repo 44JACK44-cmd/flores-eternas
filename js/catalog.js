@@ -1,4 +1,5 @@
 (() => {
+    let configActual = {};
     const productosGrid = document.getElementById('productosGrid');
     const categoriasContainer = document.getElementById('categorias');
     const buscador = document.getElementById('buscador');
@@ -207,8 +208,9 @@
 
         // Mensaje de WhatsApp
         const refLinea = pedido.referencia ? `\nReferencia: ${pedido.referencia}` : '';
+        const nombreTienda = configActual.nombre_tienda || 'nuestra tienda';
         const mensaje = encodeURIComponent(
-            `Hola, quiero realizar un pedido en Flores Eternas.\n\n` +
+            `Hola, quiero realizar un pedido en ${nombreTienda}.\n\n` +
             `Cliente: ${pedido.cliente_nombre} ${pedido.cliente_apellido}\n` +
             `Celular: ${pedido.cliente_celular}\n` +
             `Producto: ${pedido.producto_nombre}\n` +
@@ -218,7 +220,8 @@
             `Dirección: ${pedido.cliente_direccion}${refLinea}`
         );
 
-        btnWhatsApp.href = `https://wa.me/51999999999?text=${mensaje}`;
+        const waNum = (configActual.whatsapp || '').replace(/[^0-9]/g, '');
+        btnWhatsApp.href = waNum ? `https://wa.me/${waNum}?text=${mensaje}` : '#';
 
         mostrarPaso(pasoExito);
 
@@ -384,6 +387,7 @@
     // ---- CONFIGURACIÓN DE LA TIENDA ----
     function aplicarConfiguracion(cfg) {
         if (!cfg) return;
+        configActual = { ...configActual, ...cfg };
 
         // Header
         if (cfg.nombre_tienda) {
