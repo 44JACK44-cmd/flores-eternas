@@ -449,14 +449,42 @@ img {
 .footer {
     background: var(--color-secondary);
     color: white;
-    text-align: center;
-    padding: 1.5rem;
+    padding: 2rem 1.5rem;
     font-size: 0.9rem;
 }
 
+.footer__container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.footer__info p {
+    margin: 0;
+}
+
+.footer__info #footerNombre {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.footer__direccion {
+    font-size: 0.8rem;
+    opacity: 0.7;
+    margin-top: 0.3rem;
+}
+
+.footer__links {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
 .footer__admin-link {
-    display: inline-block;
-    margin-top: 0.5rem;
     font-size: 0.75rem;
     color: rgba(255,255,255,0.4);
     transition: color var(--transition);

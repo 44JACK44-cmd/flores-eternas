@@ -412,11 +412,25 @@
             if (el) el.textContent = cfg.texto_nosotros;
         }
 
-        // WhatsApp
+        // Contacto
         if (cfg.whatsapp) {
             const waNum = cfg.whatsapp.replace(/[^0-9]/g, '');
             const el = document.getElementById('contactoWhatsApp');
             if (el) el.href = 'https://wa.me/' + waNum;
+        }
+        if (cfg.telefono) {
+            const el = document.getElementById('contactoTelefono');
+            if (el) el.textContent = cfg.telefono;
+        }
+        if (cfg.direccion) {
+            const el = document.getElementById('contactoDireccion');
+            if (el) el.textContent = cfg.direccion;
+        }
+        if (cfg.correo) {
+            const row = document.getElementById('contactoCorreoRow');
+            const el = document.getElementById('contactoCorreo');
+            if (row) row.style.display = '';
+            if (el) el.textContent = cfg.correo;
         }
 
         // Colores
@@ -432,6 +446,16 @@
             let link = document.querySelector("link[rel~='icon']");
             if (!link) { link = document.createElement('link'); link.rel = 'icon'; document.head.appendChild(link); }
             link.href = cfg.favicon_url;
+        }
+
+        // Footer
+        if (cfg.nombre_tienda) {
+            const el = document.getElementById('footerNombre');
+            if (el) el.textContent = cfg.nombre_tienda;
+        }
+        if (cfg.direccion) {
+            const el = document.getElementById('footerDireccion');
+            if (el) el.textContent = cfg.direccion;
         }
     }
 
