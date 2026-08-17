@@ -387,6 +387,7 @@
     // ---- CONFIGURACIÓN DE LA TIENDA ----
     function aplicarConfiguracion(cfg) {
         if (!cfg) return;
+        console.log('Config aplicada:', cfg);
         configActual = { ...configActual, ...cfg };
 
         // Header
@@ -418,7 +419,8 @@
 
         // Contacto
         if (cfg.whatsapp) {
-            const waNum = cfg.whatsapp.replace(/[^0-9]/g, '');
+            let waNum = cfg.whatsapp.replace(/[^0-9]/g, '');
+            if (waNum.length === 9) waNum = '51' + waNum;
             const el = document.getElementById('contactoWhatsApp');
             if (el) el.href = 'https://wa.me/' + waNum;
         }
