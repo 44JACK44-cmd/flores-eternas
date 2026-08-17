@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flores Eternas - Administración</title>
+    <link rel="icon" href="assets/favicon.png" type="image/png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+
+    <div id="loginScreen" class="login">
+        <div class="login__card">
+            <img src="assets/logo.png" alt="Flores Eternas" class="login__logo">
+            <h1 class="login__title">Panel de Administración</h1>
+            <form id="loginForm" class="login__form">
+                <div class="login__field">
+                    <label for="loginEmail">Correo electrónico</label>
+                    <input type="email" id="loginEmail" required placeholder="admin@floreseternas.com">
+                </div>
+                <div class="login__field">
+                    <label for="loginPassword">Contraseña</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="login__btn" id="loginBtn">Iniciar Sesión</button>
+                <p class="login__error" id="loginError"></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="adminPanel" class="admin" style="display:none;">
+        <header class="admin__header">
+            <div class="admin__header-left">
+                <img src="assets/logo.png" alt="Flores Eternas" class="admin__logo">
+                <h1 class="admin__title">Flores Eternas - Admin</h1>
+            </div>
+            <div class="admin__header-right">
+                <span class="admin__user" id="adminUser"></span>
+                <button class="admin__logout" id="logoutBtn">Cerrar Sesión</button>
+            </div>
+        </header>
+
+        <main class="admin__main">
+            <section class="admin__stats">
+                <div class="admin__stat-card">
+                    <h3>Total Productos</h3>
+                    <p class="admin__stat-number" id="statTotal">0</p>
+                </div>
+                <div class="admin__stat-card">
+                    <h3>Activos</h3>
+                    <p class="admin__stat-number" id="statActivos">0</p>
+                </div>
+                <div class="admin__stat-card">
+                    <h3>Sin Stock</h3>
+                    <p class="admin__stat-number" id="statSinStock">0</p>
+                </div>
+            </section>
+
+            <section class="admin__acciones">
+                <button class="admin__btn admin__btn--primary" id="btnNuevoProducto">
+                    + Nuevo Producto
+                </button>
+                <button class="admin__btn admin__btn--secondary" id="btnGestionarCategorias">
+                    Gestionar Categorías
+                </button>
+            </section>
+
+            <section class="admin__tabla-container">
+                <h2 class="admin__section-title">Productos</h2>
+                <div class="admin__filtros">
+                    <select id="filtroCategoria" class="admin__select">
+                        <option value="todos">Todas las categorías</option>
+                    </select>
+                    <select id="filtroEstado" class="admin__select">
+                        <option value="todos">Todos</option>
+                        <option value="activos">Activos</option>
+                        <option value="inactivos">Inactivos</option>
+                    </select>
+                </div>
+                <table class="admin__tabla" id="tablaProductos">
+                    <thead>
+                        <tr>
+                            <th>Imagen</th>
+                            <th>Nombre</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaProductosBody">
+                        <tr>
+                            <td colspan="7" class="admin__tabla-loading">Cargando productos...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal" id="productoModal">
+        <div class="modal__overlay" id="modalOverlay"></div>
+        <div class="modal__content modal__content--admin">
+            <button class="modal__close" id="modalClose">&times;</button>
+            <h2 class="modal__admin-title" id="modalAdminTitle">Nuevo Producto</h2>
+            <form id="productoForm" class="admin__form">
+                <input type="hidden" id="productoId">
+
+                <div class="admin__form-row">
+                    <div class="admin__form-group">
+                        <label for="productoNombre">Nombre *</label>
+                        <input type="text" id="productoNombre" required placeholder="Ej: Rosa Eterna Roja">
+                    </div>
+                    <div class="admin__form-group">
+                        <label for="productoCategoria">Categoría *</label>
+                        <select id="productoCategoria" required>
+                            <option value="">Seleccionar categoría</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="admin__form-group">
+                    <label for="productoDescripcion">Descripción</label>
+                    <textarea id="productoDescripcion" rows="3" placeholder="Descripción del producto..."></textarea>
+                </div>
+
+                <div class="admin__form-row">
+                    <div class="admin__form-group">
+                        <label for="productoPrecio">Precio (S/) *</label>
+                        <input type="number" id="productoPrecio" required step="0.01" min="0" placeholder="0.00">
+                    </div>
+                    <div class="admin__form-group">
+                        <label for="productoStock">Stock *</label>
+                        <input type="number" id="productoStock" required min="0" placeholder="0">
+                    </div>
+                </div>
+
+                <div class="admin__form-group">
+                    <label for="productoImagen">Imagen del producto</label>
+                    <input type="file" id="productoImagen" accept="image/*" class="admin__file-input">
+                    <div class="admin__image-preview" id="imagePreview" style="display:none;">
+                        <img src="" alt="Vista previa" id="previewImg">
+                        <button type="button" class="admin__btn-remove-image" id="removeImage">Quitar imagen</button>
+                    </div>
+                </div>
+
+                <div class="admin__form-group">
+                    <label class="admin__checkbox-label">
+                        <input type="checkbox" id="productoActivo" checked>
+                        <span>Producto activo (visible en el catálogo)</span>
+                    </label>
+                </div>
+
+                <div class="admin__form-actions">
+                    <button type="button" class="admin__btn admin__btn--cancel" id="cancelarBtn">Cancelar</button>
+                    <button type="submit" class="admin__btn admin__btn--primary" id="guardarBtn">Guardar Producto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="categoriaModal">
+        <div class="modal__overlay" id="categoriaModalOverlay"></div>
+        <div class="modal__content modal__content--admin">
+            <button class="modal__close" id="categoriaModalClose">&times;</button>
+            <h2 class="modal__admin-title">Gestionar Categorías</h2>
+
+            <div class="admin__form-group">
+                <div class="admin__inline-form">
+                    <input type="text" id="nuevaCategoria" placeholder="Nueva categoría...">
+                    <button type="button" class="admin__btn admin__btn--primary" id="agregarCategoriaBtn">Agregar</button>
+                </div>
+            </div>
+
+            <ul class="admin__categorias-lista" id="categoriasLista">
+                <li>Cargando categorías...</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" style="display:none;">
+        <p id="toastMessage"></p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+
+</body>
+</html>
