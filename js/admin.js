@@ -199,11 +199,12 @@ window.onAdminReady = async function() {
 
     async function cargarCategoriasAdmin() {
         const { data, error } = await supabaseClient.from('categorias').select('*').order('nombre');
-        if (error) return;
+        if (error) return [];
         const cats = data || [];
         productoCategoria.innerHTML = '<option value="">Seleccionar categoría</option>';
         filtroCategoria.innerHTML = '<option value="todos">Todas las categorías</option>';
         cats.forEach(cat => { productoCategoria.appendChild(new Option(cat.nombre, cat.id)); filtroCategoria.appendChild(new Option(cat.nombre, cat.id)); });
+        renderizarCategorias(cats);
         return cats;
     }
 
@@ -212,15 +213,64 @@ window.onAdminReady = async function() {
         categoriasLista.innerHTML = '';
         cats.forEach(cat => {
             const li = document.createElement('li');
-            li.innerHTML = `<span>${cat.nombre}</span><button class="admin__categoria-delete" data-id="${cat.id}">&times;</button>`;
+            li.innerHTML = `
+                <div class="admin__categoria-item">
+                    <span class="admin__categoria-nombre">${cat.nombre}</span>
+                    <div class="admin__categoria-actions">
+                        <button class="admin__categoria-edit" data-id="${cat.id}" data-nombre="${cat.nombre}">Editar</button>
+                        <button class="admin__categoria-delete" data-id="${cat.id}">&times;</button>
+                    </div>
+                </div>
+                <div class="admin__categoria-editar" style="display:none;">
+                    <input type="text" class="admin__categoria-edit-input" value="${cat.nombre}">
+                    <button class="admin__categoria-save" data-id="${cat.id}">Guardar</button>
+                    <button class="admin__categoria-cancel">Cancelar</button>
+                </div>
+            `;
+
+            // Editar
+            li.querySelector('.admin__categoria-edit').addEventListener('click', () => {
+                li.querySelector('.admin__categoria-item').style.display = 'none';
+                li.querySelector('.admin__categoria-editar').style.display = 'flex';
+                li.querySelector('.admin__categoria-edit-input').focus();
+            });
+
+            // Cancelar
+            li.querySelector('.admin__categoria-cancel').addEventListener('click', () => {
+                li.querySelector('.admin__categoria-item').style.display = 'flex';
+                li.querySelector('.admin__categoria-editar').style.display = 'none';
+            });
+
+            // Guardar
+            li.querySelector('.admin__categoria-save').addEventListener('click', async () => {
+                const nuevoNombre = li.querySelector('.admin__categoria-edit-input').value.trim();
+                if (!nuevoNombre) return;
+                if (nuevoNombre === cat.nombre) {
+                    li.querySelector('.admin__categoria-item').style.display = 'flex';
+                    li.querySelector('.admin__categoria-editar').style.display = 'none';
+                    return;
+                }
+                const { error } = await supabaseClient.from('categorias').update({ nombre: nuevoNombre }).eq('id', cat.id);
+                if (error) { showToast('Error al actualizar.', 'error'); return; }
+                showToast('Categoría actualizada.', 'success');
+                await cargarCategoriasAdmin();
+            });
+
+            // Enter para guardar
+            li.querySelector('.admin__categoria-edit-input').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') { e.preventDefault(); li.querySelector('.admin__categoria-save').click(); }
+                if (e.key === 'Escape') { li.querySelector('.admin__categoria-cancel').click(); }
+            });
+
+            // Eliminar
             li.querySelector('.admin__categoria-delete').addEventListener('click', async () => {
                 if (!confirm(`¿Eliminar "${cat.nombre}"?`)) return;
                 const { error } = await supabaseClient.from('categorias').delete().eq('id', cat.id);
                 if (error) { showToast('Error al eliminar.', 'error'); return; }
                 showToast('Categoría eliminada.', 'success');
-                const newCats = await cargarCategoriasAdmin();
-                renderizarCategorias(newCats);
+                await cargarCategoriasAdmin();
             });
+
             categoriasLista.appendChild(li);
         });
     }
@@ -232,8 +282,7 @@ window.onAdminReady = async function() {
         if (error) { showToast('Error al agregar.', 'error'); return; }
         nuevaCategoria.value = '';
         showToast('Categoría agregada.', 'success');
-        const cats = await cargarCategoriasAdmin();
-        renderizarCategorias(cats);
+        await cargarCategoriasAdmin();
     });
 
     nuevaCategoria.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); agregarCategoriaBtn.click(); } });
