@@ -160,3 +160,45 @@ CREATE POLICY "Admins pueden gestionar pedidos"
     TO authenticated
     USING (true)
     WITH CHECK (true);
+
+-- -----------------------------------------------------
+-- 6. Configuración de la tienda
+-- -----------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS public.configuracion_tienda (
+    id BIGINT PRIMARY KEY DEFAULT 1,
+    nombre_tienda TEXT DEFAULT 'Flores Eternas',
+    descripcion_tienda TEXT DEFAULT 'Regalos eternos para momentos inolvidables',
+    logo_url TEXT,
+    favicon_url TEXT,
+    whatsapp TEXT DEFAULT '+51 999 999 999',
+    mensaje_whatsapp TEXT DEFAULT 'Hola, quiero realizar un pedido en Flores Eternas.',
+    telefono TEXT,
+    correo TEXT,
+    direccion TEXT DEFAULT 'Lima, Perú',
+    instagram TEXT,
+    facebook TEXT,
+    tiktok TEXT,
+    titulo_nosotros TEXT DEFAULT 'Sobre Nosotros',
+    texto_nosotros TEXT DEFAULT 'En Flores Eternas creamos arreglos florales con rosas preservadas y flores eternas que duran años.',
+    imagen_nosotros TEXT,
+    color_principal TEXT DEFAULT '#b8860b',
+    color_secundario TEXT DEFAULT '#2c1810',
+    color_botones TEXT DEFAULT '#b8860b',
+    imagen_hero TEXT,
+    CONSTRAINT configuracion_tienda_id_check CHECK (id = 1)
+);
+
+INSERT INTO public.configuracion_tienda (id) VALUES (1)
+ON CONFLICT (id) DO NOTHING;
+
+ALTER TABLE public.configuracion_tienda ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Lectura pública configuración"
+    ON public.configuracion_tienda FOR SELECT USING (true);
+
+CREATE POLICY "Admin puede editar configuración"
+    ON public.configuracion_tienda FOR ALL
+    TO authenticated
+    USING (true)
+    WITH CHECK (true);
