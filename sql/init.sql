@@ -129,3 +129,34 @@ SELECT
     true
 FROM public.categorias WHERE nombre = 'Cajas de flores'
 ON CONFLICT DO NOTHING;
+
+-- -----------------------------------------------------
+-- 5. Tabla de pedidos
+-- -----------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS public.pedidos (
+    id BIGSERIAL PRIMARY KEY,
+    cliente_nombre TEXT NOT NULL,
+    cliente_apellido TEXT NOT NULL,
+    cliente_celular TEXT NOT NULL,
+    cliente_direccion TEXT NOT NULL,
+    cliente_referencia TEXT,
+    producto_id BIGINT REFERENCES public.productos(id),
+    producto_nombre TEXT NOT NULL,
+    producto_precio NUMERIC(10, 2) NOT NULL,
+    cantidad INTEGER NOT NULL DEFAULT 1,
+    total NUMERIC(10, 2) NOT NULL,
+    estado TEXT NOT NULL DEFAULT 'pendiente',
+    creado_en TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE public.pedidos ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Lectura pública pedidos"
+    ON public.pedidos FOR SELECT USING (true);
+
+CREATE POLICY "Admins pueden gestionar pedidos"
+    ON public.pedidos FOR ALL
+    TO authenticated
+    USING (true)
+    WITH CHECK (true);
