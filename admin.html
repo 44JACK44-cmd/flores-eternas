@@ -265,6 +265,56 @@
 
                         <!-- TAB: APARIENCIA -->
                         <div class="ajustes-panel" id="tabApariencia">
+                            <h3 style="font-family:var(--font-heading);margin-bottom:1rem;">Tema de la tienda</h3>
+                            <div class="tema-selector" id="temaSelector">
+                                <label class="tema-opcion active" data-tema="elegante">
+                                    <input type="radio" name="tema" value="elegante" checked class="tema-opcion__radio">
+                                    <p class="tema-opcion__name">Elegante</p>
+                                    <div class="tema-opcion__colors">
+                                        <span class="tema-opcion__swatch" style="background:#b8860b"></span>
+                                        <span class="tema-opcion__swatch" style="background:#2c1810"></span>
+                                        <span class="tema-opcion__swatch" style="background:#faf8f5"></span>
+                                    </div>
+                                </label>
+                                <label class="tema-opcion" data-tema="romantico">
+                                    <input type="radio" name="tema" value="romantico" class="tema-opcion__radio">
+                                    <p class="tema-opcion__name">Romántico</p>
+                                    <div class="tema-opcion__colors">
+                                        <span class="tema-opcion__swatch" style="background:#c2677a"></span>
+                                        <span class="tema-opcion__swatch" style="background:#5c1a2a"></span>
+                                        <span class="tema-opcion__swatch" style="background:#fdf6f7"></span>
+                                    </div>
+                                </label>
+                                <label class="tema-opcion" data-tema="natural">
+                                    <input type="radio" name="tema" value="natural" class="tema-opcion__radio">
+                                    <p class="tema-opcion__name">Natural</p>
+                                    <div class="tema-opcion__colors">
+                                        <span class="tema-opcion__swatch" style="background:#5a7a52"></span>
+                                        <span class="tema-opcion__swatch" style="background:#3a2e1e"></span>
+                                        <span class="tema-opcion__swatch" style="background:#f7f5f0"></span>
+                                    </div>
+                                </label>
+                                <label class="tema-opcion" data-tema="minimalista">
+                                    <input type="radio" name="tema" value="minimalista" class="tema-opcion__radio">
+                                    <p class="tema-opcion__name">Minimalista</p>
+                                    <div class="tema-opcion__colors">
+                                        <span class="tema-opcion__swatch" style="background:#555555"></span>
+                                        <span class="tema-opcion__swatch" style="background:#1a1a1a"></span>
+                                        <span class="tema-opcion__swatch" style="background:#fafafa"></span>
+                                    </div>
+                                </label>
+                                <label class="tema-opcion" data-tema="personalizado">
+                                    <input type="radio" name="tema" value="personalizado" class="tema-opcion__radio">
+                                    <p class="tema-opcion__name">Personalizado</p>
+                                    <div class="tema-opcion__colors">
+                                        <span class="tema-opcion__swatch" style="background:#ccc"></span>
+                                        <span class="tema-opcion__swatch" style="background:#999"></span>
+                                        <span class="tema-opcion__swatch" style="background:#f5f5f5"></span>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <h3 style="font-family:var(--font-heading);margin:1.5rem 0 1rem;">Colores personalizados</h3>
                             <div class="admin__form-row">
                                 <div class="admin__form-group">
                                     <label for="cfgColorPrincipal">Color principal</label>
@@ -288,6 +338,32 @@
                                         <input type="color" id="cfgColorBotones" value="#b8860b">
                                         <input type="text" id="cfgColorBotonesHex" value="#b8860b" class="admin__color-hex">
                                     </div>
+                                </div>
+                                <div class="admin__form-group">
+                                    <label for="cfgColorFondo">Color de fondo</label>
+                                    <div class="admin__color-input">
+                                        <input type="color" id="cfgColorFondo" value="#faf8f5">
+                                        <input type="text" id="cfgColorFondoHex" value="#faf8f5" class="admin__color-hex">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="admin__form-row">
+                                <div class="admin__form-group">
+                                    <label for="cfgColorTexto">Color del texto</label>
+                                    <div class="admin__color-input">
+                                        <input type="color" id="cfgColorTexto" value="#333333">
+                                        <input type="text" id="cfgColorTextoHex" value="#333333" class="admin__color-hex">
+                                    </div>
+                                </div>
+                                <div class="admin__form-group">
+                                    <label for="cfgHeroTitulo">Título del Hero</label>
+                                    <input type="text" id="cfgHeroTitulo" placeholder="Flores que nunca se marchitan">
+                                </div>
+                            </div>
+                            <div class="admin__form-row">
+                                <div class="admin__form-group">
+                                    <label for="cfgHeroSubtitulo">Subtítulo del Hero</label>
+                                    <input type="text" id="cfgHeroSubtitulo" placeholder="Regalos eternos para momentos inolvidables">
                                 </div>
                                 <div class="admin__form-group">
                                     <label for="cfgImagenHero">Imagen principal (Hero)</label>

@@ -186,6 +186,11 @@ CREATE TABLE IF NOT EXISTS public.configuracion_tienda (
     color_secundario TEXT DEFAULT '#2c1810',
     color_botones TEXT DEFAULT '#b8860b',
     imagen_hero TEXT,
+    tema TEXT DEFAULT 'elegante',
+    hero_titulo TEXT DEFAULT 'Flores que nunca se marchitan',
+    hero_subtitulo TEXT DEFAULT 'Regalos eternos para momentos inolvidables',
+    color_fondo TEXT DEFAULT '#faf8f5',
+    color_texto TEXT DEFAULT '#333333',
     CONSTRAINT configuracion_tienda_id_check CHECK (id = 1)
 );
 

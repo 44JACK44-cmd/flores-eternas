@@ -6,18 +6,18 @@
     <title>Catálogo</title>
     <link rel="icon" href="assets/favicon.png" type="image/png">
     <link rel="stylesheet" href="css/styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <header class="header">
+    <header class="header" id="mainHeader">
         <div class="header__container">
-                <a href="index.html" class="header__logo">
-                    <img src="assets/logo.png" alt="" class="header__logo-img" id="headerLogoImg">
-                    <span class="header__logo-text" id="headerNombreTienda"></span>
-                </a>
+            <a href="index.html" class="header__logo">
+                <img src="assets/logo.png" alt="" class="header__logo-img" id="headerLogoImg">
+                <span class="header__logo-text" id="headerNombreTienda"></span>
+            </a>
 
-            <nav class="header__nav">
+            <nav class="header__nav" id="headerNav">
                 <ul class="header__menu">
                     <li><a href="#inicio" class="header__menu-link active">Inicio</a></li>
                     <li><a href="#catalogo" class="header__menu-link">Catálogo</a></li>
@@ -27,16 +27,18 @@
             </nav>
 
             <div class="header__actions">
+                <a href="#" class="header__whatsapp" id="headerWhatsApp" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    <span>Escríbenos</span>
+                </a>
                 <div class="search-bar">
                     <input type="text" id="buscador" class="search-bar__input" placeholder="Buscar productos...">
                     <button class="search-bar__btn" id="btnBuscar">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                     </button>
                 </div>
                 <button class="header__menu-toggle" id="menuToggle" aria-label="Menú">
-                    <span></span>
-                    <span></span>
-                    <span></span>
+                    <span></span><span></span><span></span>
                 </button>
             </div>
         </div>
@@ -44,18 +46,52 @@
 
     <main>
 
+        <!-- HERO -->
         <section id="inicio" class="hero">
+            <div class="hero__bg" id="heroBg"></div>
+            <div class="hero__overlay"></div>
             <div class="hero__content">
-                <h1 class="hero__title" id="heroTitle">Flores que nunca se marchitan</h1>
-                <p class="hero__subtitle" id="heroSubtitle">Regalos eternos para momentos inolvidables</p>
-                <a href="#catalogo" class="hero__cta">Ver Catálogo</a>
+                <h1 class="hero__title" id="heroTitle"></h1>
+                <p class="hero__subtitle" id="heroSubtitle"></p>
+                <a href="#catalogo" class="hero__cta">Explorar colección</a>
+            </div>
+            <div class="hero__scroll">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
             </div>
         </section>
 
+        <!-- POR QUÉ ELEGIRNOS -->
+        <section class="por-que anim-fade">
+            <div class="por-que__container">
+                <h2 class="section-title">¿Por qué elegirnos?</h2>
+                <p class="section-subtitle">Detalles que permanecen para siempre</p>
+                <div class="por-que__grid">
+                    <div class="por-que__item">
+                        <div class="por-que__icon">✦</div>
+                        <h3 class="por-que__title">Duran años</h3>
+                        <p class="por-que__text">Flores preservadas de alta calidad que mantienen su belleza por más de 5 años.</p>
+                    </div>
+                    <div class="por-que__item">
+                        <div class="por-que__icon">❋</div>
+                        <h3 class="por-que__title">Hechas a mano</h3>
+                        <p class="por-que__text">Cada arreglo es diseñado y elaborado con dedicación artesanal.</p>
+                    </div>
+                    <div class="por-que__item">
+                        <div class="por-que__icon">♡</div>
+                        <h3 class="por-que__title">El regalo ideal</h3>
+                        <p class="por-que__text">Para momentos especiales que merecen ser recordados siempre.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATÁLOGO -->
         <section id="catalogo" class="catalogo">
             <div class="catalogo__container">
-                <h2 class="section-title">Nuestros Productos</h2>
+                <h2 class="section-title anim-fade">Nuestros Productos</h2>
+                <p class="section-subtitle anim-fade">Explora nuestra colección de flores eternas</p>
 
+                <div class="categorias-visor" id="categoriasVisor"></div>
                 <div class="categorias" id="categorias">
                     <button class="categorias__btn active" data-categoria="todos">Todos</button>
                 </div>
@@ -69,38 +105,59 @@
             </div>
         </section>
 
-        <section id="nosotros" class="nosotros">
-            <div class="nosotros__container">
-                <div class="nosotros__content">
-                    <h2 class="section-title" id="nosotrosTitulo">Sobre Nosotros</h2>
-                    <p id="nosotrosTexto"></p>
+        <!-- NUESTRA ESENCIA -->
+        <section id="nosotros" class="esencia anim-fade">
+            <div class="esencia__container">
+                <div class="esencia__img-wrapper">
+                    <img src="assets/logo.png" alt="" class="esencia__img" id="esenciaImg">
+                    <div class="esencia__img-accent"></div>
+                </div>
+                <div class="esencia__content">
+                    <p class="esencia__label" id="esenciaLabel">Nuestra esencia</p>
+                    <h2 class="esencia__title" id="nosotrosTitulo"></h2>
+                    <p class="esencia__text" id="nosotrosTexto"></p>
+                    <a href="#contacto" class="esencia__btn">Conócenos</a>
                 </div>
             </div>
         </section>
 
-        <section id="contacto" class="contacto">
+        <!-- CONTACTO -->
+        <section id="contacto" class="contacto anim-fade">
             <div class="contacto__container">
                 <h2 class="section-title">Contáctanos</h2>
+                <p class="section-subtitle">Estamos aquí para ayudarte</p>
                 <div class="contacto__grid">
                     <div class="contacto__info">
                         <div class="contacto__item">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                             <span id="contactoTelefono"></span>
                         </div>
                         <div class="contacto__item">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                             <span id="contactoDireccion"></span>
                         </div>
                         <div class="contacto__item" id="contactoCorreoRow" style="display:none;">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                             <span id="contactoCorreo"></span>
                         </div>
                     </div>
                     <a href="#" class="contacto__whatsapp" id="contactoWhatsApp" target="_blank" rel="noopener">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                         <span>Escríbenos por WhatsApp</span>
                     </a>
                 </div>
+            </div>
+        </section>
+
+        <!-- CTA BANNER -->
+        <section class="cta-banner anim-fade">
+            <div class="cta-banner__content">
+                <h2 class="cta-banner__title">¿Buscas un regalo especial?</h2>
+                <p class="cta-banner__text">Escríbenos y te ayudamos a crear el detalle perfecto.</p>
+                <a href="#" class="cta-banner__btn" id="ctaWhatsApp" target="_blank" rel="noopener">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    Escribir por WhatsApp
+                </a>
             </div>
         </section>
 
@@ -108,22 +165,37 @@
 
     <footer class="footer">
         <div class="footer__container">
-            <div class="footer__info">
-                <p id="footerNombre"></p>
-                <p id="footerDireccion" class="footer__direccion"></p>
+            <div class="footer__top">
+                <div class="footer__brand">
+                    <p class="footer__brand-name" id="footerNombre"></p>
+                    <p class="footer__brand-desc" id="footerDireccion"></p>
+                </div>
+                <div class="footer__links-group">
+                    <h4>Navegación</h4>
+                    <a href="#inicio">Inicio</a>
+                    <a href="#catalogo">Catálogo</a>
+                    <a href="#nosotros">Nosotros</a>
+                    <a href="#contacto">Contacto</a>
+                </div>
+                <div class="footer__links-group">
+                    <h4>Síguenos</h4>
+                    <div class="footer__social" id="footerSocial"></div>
+                </div>
             </div>
-            <div class="footer__links">
+            <div class="footer__bottom">
+                <p id="footerCopyright"></p>
                 <a href="admin.html" class="footer__admin-link">⚙ Admin</a>
             </div>
         </div>
     </footer>
 
+    <!-- MODAL PEDIDO -->
     <div class="modal" id="productoModal">
         <div class="modal__overlay" id="modalOverlay"></div>
         <div class="modal__content">
             <button class="modal__close" id="modalClose">&times;</button>
 
-            <!-- Paso 1: Detalle del producto -->
+            <!-- Paso 1 -->
             <div class="pedido-paso" id="pasoProducto">
                 <div class="modal__body">
                     <img src="" alt="" class="modal__image" id="modalImage">
@@ -145,7 +217,7 @@
                 </div>
             </div>
 
-            <!-- Paso 2: Datos del cliente -->
+            <!-- Paso 2 -->
             <div class="pedido-paso" id="pasoDatos" style="display:none;">
                 <div class="pedido-form">
                     <h3 class="pedido-form__titulo">Datos para la entrega</h3>
@@ -180,7 +252,7 @@
                 </div>
             </div>
 
-            <!-- Paso 3: Resumen y confirmar -->
+            <!-- Paso 3 -->
             <div class="pedido-paso" id="pasoResumen" style="display:none;">
                 <div class="pedido-resumen">
                     <h3 class="pedido-resumen__titulo">Resumen del pedido</h3>
@@ -192,27 +264,12 @@
                         </div>
                     </div>
                     <div class="pedido-resumen__datos">
-                        <div class="pedido-resumen__dato">
-                            <span>Cliente:</span>
-                            <span id="resumenCliente"></span>
-                        </div>
-                        <div class="pedido-resumen__dato">
-                            <span>Celular:</span>
-                            <span id="resumenCelular"></span>
-                        </div>
-                        <div class="pedido-resumen__dato">
-                            <span>Dirección:</span>
-                            <span id="resumenDireccion"></span>
-                        </div>
-                        <div class="pedido-resumen__dato" id="resumenReferenciaRow" style="display:none;">
-                            <span>Referencia:</span>
-                            <span id="resumenReferencia"></span>
-                        </div>
+                        <div class="pedido-resumen__dato"><span>Cliente:</span><span id="resumenCliente"></span></div>
+                        <div class="pedido-resumen__dato"><span>Celular:</span><span id="resumenCelular"></span></div>
+                        <div class="pedido-resumen__dato"><span>Dirección:</span><span id="resumenDireccion"></span></div>
+                        <div class="pedido-resumen__dato" id="resumenReferenciaRow" style="display:none;"><span>Referencia:</span><span id="resumenReferencia"></span></div>
                     </div>
-                    <div class="pedido-resumen__total">
-                        <span>Total a pagar:</span>
-                        <span id="resumenTotal"></span>
-                    </div>
+                    <div class="pedido-resumen__total"><span>Total a pagar:</span><span id="resumenTotal"></span></div>
                     <div class="pedido-resumen__acciones">
                         <button type="button" class="admin__btn admin__btn--cancel" id="btnVolverDatos">Volver</button>
                         <button type="button" class="admin__btn admin__btn--primary pedido-btn-confirmar" id="btnConfirmarPedido">Confirmar pedido</button>
@@ -220,15 +277,13 @@
                 </div>
             </div>
 
-            <!-- Paso 4: Éxito -->
+            <!-- Paso 4 -->
             <div class="pedido-paso" id="pasoExito" style="display:none;">
                 <div class="pedido-exito">
                     <div class="pedido-exito__icono">✓</div>
                     <h3 class="pedido-exito__titulo">¡Pedido registrado!</h3>
                     <p class="pedido-exito__texto">Tu pedido fue guardado correctamente. Ahora te redirigimos a WhatsApp para finalizar.</p>
-                    <a href="#" class="pedido-exito__whatsapp" id="btnWhatsApp" target="_blank" rel="noopener">
-                        Abrir WhatsApp
-                    </a>
+                    <a href="#" class="pedido-exito__whatsapp" id="btnWhatsApp" target="_blank" rel="noopener">Abrir WhatsApp</a>
                     <button type="button" class="admin__btn admin__btn--cancel pedido-exito__volver" id="btnVolverInicio">Volver al catálogo</button>
                 </div>
             </div>
@@ -238,7 +293,7 @@
 
     <script src="js/supabase.min.js"></script>
     <script src="js/config.js"></script>
-    <script src="js/catalog.js?v=3"></script>
+    <script src="js/catalog.js?v=4"></script>
 
 </body>
 </html>

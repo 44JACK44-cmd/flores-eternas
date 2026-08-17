@@ -392,6 +392,18 @@ window.onAdminReady = async function() {
     syncColor(document.getElementById('cfgColorPrincipal'), document.getElementById('cfgColorPrincipalHex'));
     syncColor(document.getElementById('cfgColorSecundario'), document.getElementById('cfgColorSecundarioHex'));
     syncColor(document.getElementById('cfgColorBotones'), document.getElementById('cfgColorBotonesHex'));
+    syncColor(document.getElementById('cfgColorFondo'), document.getElementById('cfgColorFondoHex'));
+    syncColor(document.getElementById('cfgColorTexto'), document.getElementById('cfgColorTextoHex'));
+
+    // Theme selector
+    const temaOpciones = document.querySelectorAll('.tema-opcion');
+    temaOpciones.forEach(op => {
+        op.addEventListener('click', () => {
+            temaOpciones.forEach(o => o.classList.remove('active'));
+            op.classList.add('active');
+            op.querySelector('input').checked = true;
+        });
+    });
 
     // Image previews
     function setupImagePreview(inputId, previewId, imgId, removeId) {
@@ -432,6 +444,24 @@ window.onAdminReady = async function() {
         document.getElementById('cfgColorSecundarioHex').value = data.color_secundario || '#2c1810';
         document.getElementById('cfgColorBotones').value = data.color_botones || '#b8860b';
         document.getElementById('cfgColorBotonesHex').value = data.color_botones || '#b8860b';
+        document.getElementById('cfgColorFondo').value = data.color_fondo || '#faf8f5';
+        document.getElementById('cfgColorFondoHex').value = data.color_fondo || '#faf8f5';
+        document.getElementById('cfgColorTexto').value = data.color_texto || '#333333';
+        document.getElementById('cfgColorTextoHex').value = data.color_texto || '#333333';
+        document.getElementById('cfgHeroTitulo').value = data.hero_titulo || '';
+        document.getElementById('cfgHeroSubtitulo').value = data.hero_subtitulo || '';
+
+        // Theme selector
+        const tema = data.tema || 'elegante';
+        temaOpciones.forEach(op => {
+            op.classList.remove('active');
+            const radio = op.querySelector('input');
+            radio.checked = false;
+            if (op.dataset.tema === tema) {
+                op.classList.add('active');
+                radio.checked = true;
+            }
+        });
 
         if (data.logo_url) { document.getElementById('logoPreviewImg').src = data.logo_url; document.getElementById('logoPreview').style.display = 'block'; }
         if (data.favicon_url) { document.getElementById('faviconPreviewImg').src = data.favicon_url; document.getElementById('faviconPreview').style.display = 'block'; }
@@ -475,6 +505,11 @@ window.onAdminReady = async function() {
             color_principal: document.getElementById('cfgColorPrincipal').value,
             color_secundario: document.getElementById('cfgColorSecundario').value,
             color_botones: document.getElementById('cfgColorBotones').value,
+            color_fondo: document.getElementById('cfgColorFondo').value,
+            color_texto: document.getElementById('cfgColorTexto').value,
+            tema: document.querySelector('input[name="tema"]:checked')?.value || 'elegante',
+            hero_titulo: document.getElementById('cfgHeroTitulo').value.trim(),
+            hero_subtitulo: document.getElementById('cfgHeroSubtitulo').value.trim(),
             logo_url: logoUrl || (logoInput.value ? actual?.logo_url : actual?.logo_url),
             favicon_url: faviconUrl || (faviconInput.value ? actual?.favicon_url : actual?.favicon_url),
             imagen_nosotros: nosotrosImgUrl || (nosotrosInput.value ? actual?.imagen_nosotros : actual?.imagen_nosotros),
