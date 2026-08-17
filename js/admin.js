@@ -467,6 +467,16 @@ window.onAdminReady = async function() {
         if (data.favicon_url) { document.getElementById('faviconPreviewImg').src = data.favicon_url; document.getElementById('faviconPreview').style.display = 'block'; }
         if (data.imagen_nosotros) { document.getElementById('nosotrosPreviewImg').src = data.imagen_nosotros; document.getElementById('nosotrosPreview').style.display = 'block'; }
         if (data.imagen_hero) { document.getElementById('heroPreviewImg').src = data.imagen_hero; document.getElementById('heroPreview').style.display = 'block'; }
+
+        // Effects & WhatsApp settings
+        document.getElementById('cfgEfectosPetalo').checked = data.efectos_petalo !== false;
+        document.getElementById('cfgEfectos3D').checked = data.efectos_3d !== false;
+        document.getElementById('cfgEfectosIluminacion').checked = data.efectos_iluminacion !== false;
+        document.getElementById('cfgEfectosAnimaciones').checked = data.efectos_animaciones !== false;
+        document.getElementById('cfgWaFlotante').checked = data.wa_btn_flotante !== false;
+        document.getElementById('cfgWaMostrarTexto').checked = data.wa_mostrar_texto !== false;
+        document.getElementById('cfgWaTexto').value = data.wa_btn_texto || '¡Escríbenos!';
+        document.getElementById('cfgWaPosicion').value = data.wa_posicion || 'derecha';
     }
 
     ajustesForm.addEventListener('submit', async (e) => {
@@ -513,7 +523,15 @@ window.onAdminReady = async function() {
             logo_url: logoUrl || (logoInput.value ? actual?.logo_url : actual?.logo_url),
             favicon_url: faviconUrl || (faviconInput.value ? actual?.favicon_url : actual?.favicon_url),
             imagen_nosotros: nosotrosImgUrl || (nosotrosInput.value ? actual?.imagen_nosotros : actual?.imagen_nosotros),
-            imagen_hero: heroImgUrl || (heroInput.value ? actual?.imagen_hero : actual?.imagen_hero)
+            imagen_hero: heroImgUrl || (heroInput.value ? actual?.imagen_hero : actual?.imagen_hero),
+            efectos_petalo: document.getElementById('cfgEfectosPetalo').checked,
+            efectos_3d: document.getElementById('cfgEfectos3D').checked,
+            efectos_iluminacion: document.getElementById('cfgEfectosIluminacion').checked,
+            efectos_animaciones: document.getElementById('cfgEfectosAnimaciones').checked,
+            wa_btn_flotante: document.getElementById('cfgWaFlotante').checked,
+            wa_mostrar_texto: document.getElementById('cfgWaMostrarTexto').checked,
+            wa_btn_texto: document.getElementById('cfgWaTexto').value.trim(),
+            wa_posicion: document.getElementById('cfgWaPosicion').value
         };
 
         // Si se quitó la imagen (preview oculto y sin nuevo archivo)

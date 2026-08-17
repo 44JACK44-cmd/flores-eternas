@@ -1834,6 +1834,191 @@ input, select, textarea { font-family: inherit; }
 }
 
 /* =====================================================
+   FLOATING WHATSAPP BUTTON
+   ===================================================== */
+.wa-float {
+    position: fixed;
+    bottom: 1.5rem;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.5rem;
+    background: #25d366;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 50px;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    text-decoration: none;
+    animation: floatIn 0.5s ease 1s both;
+}
+.wa-float:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px 30px rgba(37,211,102,0.45);
+}
+.wa-float svg { width: 22px; height: 22px; flex-shrink: 0; }
+.wa-float--left { left: 1.5rem; }
+.wa-float--right { right: 1.5rem; }
+.wa-float--no-text span { display: none; }
+.wa-float--no-text { padding: 1rem; border-radius: 50%; }
+@keyframes floatIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes waPulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.35); }
+    50% { box-shadow: 0 4px 20px rgba(37,211,102,0.35), 0 0 0 12px rgba(37,211,102,0.08); }
+}
+
+/* =====================================================
+   FLOATING PETALS
+   ===================================================== */
+.petalo {
+    position: fixed;
+    top: -30px;
+    z-index: 998;
+    pointer-events: none;
+    opacity: 0;
+    animation: petaloFall linear forwards;
+    will-change: transform, opacity;
+}
+.petalo__svg {
+    width: var(--petalo-size, 18px);
+    height: var(--petalo-size, 18px);
+    fill: var(--petalo-color, rgba(200,140,160,0.5));
+}
+@keyframes petaloFall {
+    0% { opacity: 0; transform: translateX(0) rotate(0deg); }
+    10% { opacity: var(--petalo-opacity, 0.4); }
+    90% { opacity: var(--petalo-opacity, 0.4); }
+    100% { opacity: 0; transform: translateX(var(--petalo-drift, 80px)) rotate(var(--petalo-rotate, 360deg)); top: 105vh; }
+}
+
+/* =====================================================
+   HERO GLOW + DECORATIVE ELEMENTS
+   ===================================================== */
+.hero__glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(184,134,11,0.15) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+    animation: glowPulse 4s ease-in-out infinite;
+}
+@keyframes glowPulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.15); opacity: 1; }
+}
+.hero__particles {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+.hero__particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 50%;
+    animation: particleFloat linear infinite;
+}
+@keyframes particleFloat {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+.hero__deco {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    color: rgba(255,255,255,0.12);
+    font-size: 2rem;
+    animation: decoFloat 6s ease-in-out infinite;
+}
+@keyframes decoFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+/* =====================================================
+   GLOW BUTTON
+   ===================================================== */
+.hero__cta {
+    position: relative;
+    overflow: hidden;
+}
+.hero__cta::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 0deg, transparent, rgba(255,255,255,0.2), transparent 30%);
+    animation: glowRotate 4s linear infinite;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.hero__cta:hover::before { opacity: 1; }
+@keyframes glowRotate {
+    to { transform: rotate(360deg); }
+}
+
+/* =====================================================
+   PRODUCT CARD 3D TILT
+   ===================================================== */
+.producto-card {
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 0.15s ease-out, box-shadow var(--transition);
+}
+.producto-card:hover {
+    box-shadow: var(--shadow-card-hover);
+}
+.producto-card__spotlight {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--border-radius, 10px);
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background: radial-gradient(circle 200px at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255,255,255,0.15), transparent);
+}
+.producto-card:hover .producto-card__spotlight { opacity: 1; }
+
+/* =====================================================
+   CATEGORY IMAGE CARDS
+   ===================================================== */
+.categorias-visor__img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.categorias-visor__item:hover .categorias-visor__img { transform: scale(1.08); }
+
+/* =====================================================
+   SCROLL REVEAL
+   ===================================================== */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.15s; }
+.reveal-delay-5 { transition-delay: 0.25s; }
+.reveal-delay-6 { transition-delay: 0.35s; }
+
+/* =====================================================
    RESPONSIVE
    ===================================================== */
 @media (max-width: 768px) {
@@ -1929,4 +2114,8 @@ input, select, textarea { font-family: inherit; }
     .admin__main { padding: 1rem; }
     .admin__stats { grid-template-columns: 1fr; }
     .tema-selector { grid-template-columns: 1fr; }
+    .wa-float { bottom: 1rem; padding: 0.75rem 1.2rem; font-size: 0.82rem; }
+    .wa-float--left { left: 1rem; }
+    .wa-float--right { right: 1rem; }
+    .hero__deco { display: none; }
 }

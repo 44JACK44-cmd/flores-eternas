@@ -10,7 +10,8 @@
 -- Tabla de categorías
 CREATE TABLE IF NOT EXISTS public.categorias (
     id BIGSERIAL PRIMARY KEY,
-    nombre TEXT NOT NULL UNIQUE
+    nombre TEXT NOT NULL UNIQUE,
+    imagen_url TEXT
 );
 
 -- Tabla de productos
@@ -191,6 +192,14 @@ CREATE TABLE IF NOT EXISTS public.configuracion_tienda (
     hero_subtitulo TEXT DEFAULT 'Regalos eternos para momentos inolvidables',
     color_fondo TEXT DEFAULT '#faf8f5',
     color_texto TEXT DEFAULT '#333333',
+    efectos_petalo BOOLEAN DEFAULT true,
+    efectos_3d BOOLEAN DEFAULT true,
+    efectos_iluminacion BOOLEAN DEFAULT true,
+    efectos_animaciones BOOLEAN DEFAULT true,
+    wa_btn_texto TEXT DEFAULT 'Escríbenos por WhatsApp',
+    wa_btn_flotante BOOLEAN DEFAULT true,
+    wa_posicion TEXT DEFAULT 'derecha',
+    wa_mostrar_texto BOOLEAN DEFAULT true,
     CONSTRAINT configuracion_tienda_id_check CHECK (id = 1)
 );
 
