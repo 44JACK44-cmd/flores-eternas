@@ -94,11 +94,11 @@ window.onAdminReady = async function() {
 
             tr.innerHTML = `
                 <td><img src="${imagenUrl}" alt="${producto.nombre}" class="admin__tabla-img"></td>
-                <td>${producto.nombre}</td>
-                <td>${nombreCat}</td>
-                <td>S/ ${Number(producto.precio).toFixed(2)}</td>
-                <td>${producto.stock}</td>
-                <td><span class="admin__badge ${badgeClass}">${badgeText}</span></td>
+                <td data-label="Nombre">${producto.nombre}</td>
+                <td data-label="Categoría">${nombreCat}</td>
+                <td data-label="Precio">S/ ${Number(producto.precio).toFixed(2)}</td>
+                <td data-label="Stock">${producto.stock}</td>
+                <td data-label="Estado"><span class="admin__badge ${badgeClass}">${badgeText}</span></td>
                 <td>
                     <div class="admin__tabla-actions">
                         <button class="admin__tabla-btn admin__tabla-btn--edit" data-id="${producto.id}">Editar</button>

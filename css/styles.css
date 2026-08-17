@@ -1187,15 +1187,6 @@ img {
         grid-template-columns: 1fr;
     }
 
-    .admin__tabla {
-        font-size: 0.8rem;
-    }
-
-    .admin__tabla th,
-    .admin__tabla td {
-        padding: 0.5rem;
-    }
-
     .admin__header {
         flex-direction: column;
         gap: 0.5rem;
@@ -1208,6 +1199,79 @@ img {
 
     .admin__stats {
         grid-template-columns: 1fr;
+    }
+
+    /* Admin tabla → tarjetas en móvil */
+    .admin__tabla thead {
+        display: none;
+    }
+
+    .admin__tabla,
+    .admin__tabla tbody,
+    .admin__tabla tr,
+    .admin__tabla td {
+        display: block;
+        width: 100%;
+    }
+
+    .admin__tabla tr {
+        background: var(--color-bg);
+        border-radius: var(--radius-sm);
+        padding: 0.75rem;
+        margin-bottom: 0.75rem;
+        border: 1px solid var(--color-border);
+    }
+
+    .admin__tabla td {
+        padding: 0.25rem 0;
+        border-bottom: none;
+        font-size: 0.85rem;
+    }
+
+    .admin__tabla td:first-child {
+        display: none;
+    }
+
+    .admin__tabla td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--color-text-light);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 0.15rem;
+    }
+
+    .admin__tabla td:nth-child(2)::before { content: "Nombre"; }
+    .admin__tabla td:nth-child(3)::before { content: "Categoría"; }
+    .admin__tabla td:nth-child(4)::before { content: "Precio"; }
+    .admin__tabla td:nth-child(5)::before { content: "Stock"; }
+    .admin__tabla td:nth-child(6)::before { content: "Estado"; }
+
+    .admin__tabla td:last-child {
+        margin-top: 0.5rem;
+    }
+
+    .admin__tabla-actions {
+        justify-content: flex-start;
+    }
+
+    .admin__tabla-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+
+    .admin__filtros {
+        flex-direction: column;
+    }
+
+    .admin__acciones {
+        flex-direction: column;
+    }
+
+    .admin__acciones .admin__btn {
+        width: 100%;
+        text-align: center;
     }
 }
 
@@ -1226,5 +1290,9 @@ img {
 
     .hero__title {
         font-size: 1.6rem;
+    }
+
+    .admin__tabla-container {
+        padding: 0.75rem;
     }
 }
