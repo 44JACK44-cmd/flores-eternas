@@ -19,12 +19,15 @@
         }
     }
 
+    let adminInicializado = false;
+
     function mostrarAdmin(user) {
         loginScreen.style.display = 'none';
         adminPanel.style.display = 'block';
         adminUser.textContent = user.email;
 
-        if (typeof window.onAdminReady === 'function') {
+        if (!adminInicializado && typeof window.onAdminReady === 'function') {
+            adminInicializado = true;
             window.onAdminReady(user);
         }
     }
