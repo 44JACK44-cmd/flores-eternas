@@ -55,6 +55,10 @@
                     <h3>Sin Stock</h3>
                     <p class="admin__stat-number" id="statSinStock">0</p>
                 </div>
+                <div class="admin__stat-card">
+                    <h3>Pedidos Pendientes</h3>
+                    <p class="admin__stat-number admin__stat-number--alert" id="statPendientes">0</p>
+                </div>
             </section>
 
             <section class="admin__acciones">
@@ -93,6 +97,39 @@
                     <tbody id="tablaProductosBody">
                         <tr>
                             <td colspan="7" class="admin__tabla-loading">Cargando productos...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="admin__tabla-container" id="seccionPedidos">
+                <div class="admin__pedidos-header">
+                    <h2 class="admin__section-title">Pedidos Recibidos</h2>
+                    <div class="admin__filtros">
+                        <select id="filtroPedidoEstado" class="admin__select">
+                            <option value="todos">Todos</option>
+                            <option value="pendiente">Pendientes</option>
+                            <option value="completado">Completados</option>
+                            <option value="cancelado">Cancelados</option>
+                        </select>
+                    </div>
+                </div>
+                <table class="admin__tabla" id="tablaPedidos">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Cliente</th>
+                            <th>Celular</th>
+                            <th>Producto</th>
+                            <th>Cant.</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaPedidosBody">
+                        <tr>
+                            <td colspan="8" class="admin__tabla-loading">Cargando pedidos...</td>
                         </tr>
                     </tbody>
                 </table>
@@ -177,6 +214,66 @@
             <ul class="admin__categorias-lista" id="categoriasLista">
                 <li>Cargando categorías...</li>
             </ul>
+        </div>
+    </div>
+
+    <div class="modal" id="pedidoModal">
+        <div class="modal__overlay" id="pedidoModalOverlay"></div>
+        <div class="modal__content modal__content--admin">
+            <button class="modal__close" id="pedidoModalClose">&times;</button>
+            <h2 class="modal__admin-title">Detalle del Pedido</h2>
+            <div class="pedido-detalle">
+                <div class="pedido-detalle__row">
+                    <span class="pedido-detalle__label">Fecha:</span>
+                    <span id="detalleFecha"></span>
+                </div>
+                <div class="pedido-detalle__row">
+                    <span class="pedido-detalle__label">Estado:</span>
+                    <select id="detalleEstado" class="admin__select">
+                        <option value="pendiente">Pendiente</option>
+                        <option value="completado">Completado</option>
+                        <option value="cancelado">Cancelado</option>
+                    </select>
+                </div>
+                <hr class="pedido-detalle__sep">
+                <div class="pedido-detalle__row">
+                    <span class="pedido-detalle__label">Cliente:</span>
+                    <span id="detalleCliente"></span>
+                </div>
+                <div class="pedido-detalle__row">
+                    <span class="pedido-detalle__label">Celular:</span>
+                    <span id="detalleCelular"></span>
+                </div>
+                <div class="pedido-detalle__row">
+                    <span class="pedido-detalle__label">Dirección:</span>
+                    <span id="detalleDireccion"></span>
+                </div>
+                <div class="pedido-detalle__row" id="detalleReferenciaRow" style="display:none;">
+                    <span class="pedido-detalle__label">Referencia:</span>
+                    <span id="detalleReferencia"></span>
+                </div>
+                <hr class="pedido-detalle__sep">
+                <div class="pedido-detalle__row">
+                    <span class="pedido-detalle__label">Producto:</span>
+                    <span id="detalleProducto"></span>
+                </div>
+                <div class="pedido-detalle__row">
+                    <span class="pedido-detalle__label">Cantidad:</span>
+                    <span id="detalleCantidad"></span>
+                </div>
+                <div class="pedido-detalle__row">
+                    <span class="pedido-detalle__label">Precio unitario:</span>
+                    <span id="detallePrecio"></span>
+                </div>
+                <div class="pedido-detalle__row pedido-detalle__total">
+                    <span class="pedido-detalle__label">Total:</span>
+                    <span id="detalleTotal"></span>
+                </div>
+                <div class="pedido-detalle__acciones">
+                    <button type="button" class="admin__btn admin__btn--cancel" id="pedidoModalCerrar">Cerrar</button>
+                    <button type="button" class="admin__btn admin__btn--primary" id="pedidoModalGuardar">Guardar cambios</button>
+                </div>
+            </div>
         </div>
     </div>
 

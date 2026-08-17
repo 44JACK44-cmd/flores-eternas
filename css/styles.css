@@ -630,6 +630,246 @@ img {
 }
 
 /* ==========================================
+   ORDER FLOW (Catalogo)
+   ========================================== */
+
+.pedido-cantidad {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1rem 0;
+    font-size: 1rem;
+}
+
+.pedido-cantidad__ctrl {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.pedido-cantidad__btn {
+    width: 36px;
+    height: 36px;
+    background: var(--color-bg);
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pedido-cantidad__btn:hover {
+    background: var(--color-border);
+}
+
+.pedido-cantidad__valor {
+    font-weight: 700;
+    min-width: 30px;
+    text-align: center;
+}
+
+.pedido-btn-siguiente {
+    width: 100%;
+    text-align: center;
+    display: block;
+}
+
+/* Pedido form */
+.pedido-paso {
+    padding: 0;
+}
+
+.pedido-form {
+    padding: 1.5rem;
+}
+
+.pedido-form__titulo {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    color: var(--color-secondary);
+    margin-bottom: 1.25rem;
+    text-align: center;
+}
+
+.pedido-form__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.pedido-form__group {
+    margin-bottom: 0.85rem;
+}
+
+.pedido-form__group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: var(--color-text);
+}
+
+.pedido-form__group input {
+    width: 100%;
+    padding: 0.6rem 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    transition: border-color var(--transition);
+}
+
+.pedido-form__group input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+.pedido-form__acciones {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.pedido-form__acciones .admin__btn {
+    flex: 1;
+}
+
+/* Pedido resumen */
+.pedido-resumen {
+    padding: 1.5rem;
+}
+
+.pedido-resumen__titulo {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    color: var(--color-secondary);
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.pedido-resumen__producto {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem;
+    background: var(--color-bg);
+    border-radius: var(--radius-sm);
+    margin-bottom: 1rem;
+}
+
+.pedido-resumen__img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+}
+
+.pedido-resumen__nombre {
+    font-weight: 600;
+    color: var(--color-secondary);
+    margin-bottom: 0.15rem;
+}
+
+.pedido-resumen__cantidad {
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+}
+
+.pedido-resumen__datos {
+    margin-bottom: 1rem;
+}
+
+.pedido-resumen__dato {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.9rem;
+}
+
+.pedido-resumen__dato span:first-child {
+    color: var(--color-text-light);
+}
+
+.pedido-resumen__total {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    border-top: 2px solid var(--color-primary);
+    margin-bottom: 1rem;
+}
+
+.pedido-resumen__acciones {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.pedido-resumen__acciones .admin__btn {
+    flex: 1;
+}
+
+/* Pedido éxito */
+.pedido-exito {
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+}
+
+.pedido-exito__icono {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--color-success);
+    color: white;
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+}
+
+.pedido-exito__titulo {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    color: var(--color-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.pedido-exito__texto {
+    color: var(--color-text-light);
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.pedido-exito__whatsapp {
+    display: inline-block;
+    background: #25d366;
+    color: white;
+    padding: 0.75rem 2rem;
+    border-radius: 25px;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    transition: background var(--transition);
+}
+
+.pedido-exito__whatsapp:hover {
+    background: #1ebe57;
+}
+
+.pedido-exito__volver {
+    display: block;
+    margin: 0 auto;
+}
+
+/* ==========================================
    ADMIN STYLES
    ========================================== */
 
@@ -998,6 +1238,66 @@ img {
     color: var(--color-danger);
 }
 
+.admin__badge--pending {
+    background: #fff3e0;
+    color: var(--color-warning);
+}
+
+.admin__stat-number--alert {
+    color: var(--color-warning);
+}
+
+/* Pedidos header */
+.admin__pedidos-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.admin__pedidos-header .admin__section-title {
+    margin-bottom: 0;
+}
+
+/* Pedido detalle modal */
+.pedido-detalle {
+    padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.pedido-detalle__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4rem 0;
+    font-size: 0.9rem;
+}
+
+.pedido-detalle__label {
+    font-weight: 600;
+    color: var(--color-text-light);
+}
+
+.pedido-detalle__sep {
+    border: none;
+    border-top: 1px solid var(--color-border);
+    margin: 0.5rem 0;
+}
+
+.pedido-detalle__total {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    padding-top: 0.5rem;
+}
+
+.pedido-detalle__acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
 /* Form */
 .admin__form {
     padding: 1.25rem 1.5rem 1.5rem;
@@ -1272,6 +1572,26 @@ img {
     .admin__acciones .admin__btn {
         width: 100%;
         text-align: center;
+    }
+
+    /* Pedido form responsive */
+    .pedido-form__row {
+        grid-template-columns: 1fr;
+    }
+
+    .pedido-resumen__acciones {
+        flex-direction: column;
+    }
+
+    .pedido-resumen__acciones .admin__btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .pedido-detalle__row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2rem;
     }
 }
 

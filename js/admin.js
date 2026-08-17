@@ -1,4 +1,5 @@
 window.onAdminReady = async function() {
+    // ---- ELEMENTOS PRODUCTOS ----
     const tablaProductosBody = document.getElementById('tablaProductosBody');
     const btnNuevoProducto = document.getElementById('btnNuevoProducto');
     const btnGestionarCategorias = document.getElementById('btnGestionarCategorias');
@@ -6,6 +7,7 @@ window.onAdminReady = async function() {
     const statTotal = document.getElementById('statTotal');
     const statActivos = document.getElementById('statActivos');
     const statSinStock = document.getElementById('statSinStock');
+    const statPendientes = document.getElementById('statPendientes');
 
     const filtroCategoria = document.getElementById('filtroCategoria');
     const filtroEstado = document.getElementById('filtroEstado');
@@ -36,9 +38,23 @@ window.onAdminReady = async function() {
     const agregarCategoriaBtn = document.getElementById('agregarCategoriaBtn');
     const categoriasLista = document.getElementById('categoriasLista');
 
-    let imagenActual = null;
+    // ---- ELEMENTOS PEDIDOS ----
+    const tablaPedidosBody = document.getElementById('tablaPedidosBody');
+    const filtroPedidoEstado = document.getElementById('filtroPedidoEstado');
 
-    // Cargar productos
+    const pedidoModal = document.getElementById('pedidoModal');
+    const pedidoModalOverlay = document.getElementById('pedidoModalOverlay');
+    const pedidoModalClose = document.getElementById('pedidoModalClose');
+    const pedidoModalCerrar = document.getElementById('pedidoModalCerrar');
+    const pedidoModalGuardar = document.getElementById('pedidoModalGuardar');
+
+    let imagenActual = null;
+    let pedidoActual = null;
+
+    // ============================================================
+    //  PRODUCTOS
+    // ============================================================
+
     async function cargarProductosAdmin() {
         const { data, error } = await supabaseClient
             .from('productos')
@@ -114,7 +130,10 @@ window.onAdminReady = async function() {
         });
     }
 
-    // Cargar categorías para selects
+    // ============================================================
+    //  CATEGORÍAS
+    // ============================================================
+
     async function cargarCategoriasAdmin() {
         const { data, error } = await supabaseClient
             .from('categorias')
@@ -138,7 +157,6 @@ window.onAdminReady = async function() {
         return cats;
     }
 
-    // Renderizar lista de categorías
     function renderizarCategorias(cats) {
         if (!cats || cats.length === 0) {
             categoriasLista.innerHTML = '<li>No hay categorías.</li>';
@@ -168,7 +186,7 @@ window.onAdminReady = async function() {
         productoModal.classList.add('active');
     });
 
-    // Cerrar modal
+    // Cerrar modal producto
     function cerrarProductoModal() {
         productoModal.classList.remove('active');
     }
@@ -318,7 +336,7 @@ window.onAdminReady = async function() {
         cargarProductosAdmin();
     }
 
-    // Filtros
+    // Filtros productos
     filtroCategoria.addEventListener('change', () => cargarProductosAdmin());
     filtroEstado.addEventListener('change', () => cargarProductosAdmin());
 
@@ -376,7 +394,137 @@ window.onAdminReady = async function() {
         renderizarCategorias(cats);
     }
 
-    // Toast
+    // ============================================================
+    //  PEDIDOS
+    // ============================================================
+
+    async function cargarPedidos() {
+        const { data, error } = await supabaseClient
+            .from('pedidos')
+            .select('*')
+            .order('creado_en', { ascending: false });
+
+        if (error) {
+            console.error('Error cargando pedidos:', error);
+            tablaPedidosBody.innerHTML = '<tr><td colspan="8" class="admin__tabla-loading">Error al cargar pedidos.</td></tr>';
+            return;
+        }
+
+        const pedidos = data || [];
+        statPendientes.textContent = pedidos.filter(p => p.estado === 'pendiente').length;
+        renderizarPedidos(pedidos);
+    }
+
+    function renderizarPedidos(pedidos) {
+        const estadoFiltro = filtroPedidoEstado.value;
+
+        let filtrados = [...pedidos];
+
+        if (estadoFiltro !== 'todos') {
+            filtrados = filtrados.filter(p => p.estado === estadoFiltro);
+        }
+
+        if (filtrados.length === 0) {
+            tablaPedidosBody.innerHTML = '<tr><td colspan="8" class="admin__tabla-loading">No hay pedidos.</td></tr>';
+            return;
+        }
+
+        tablaPedidosBody.innerHTML = '';
+
+        filtrados.forEach(pedido => {
+            const tr = document.createElement('tr');
+            const fecha = new Date(pedido.creado_en).toLocaleDateString('es-PE', {
+                day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit'
+            });
+
+            let badgeClass = 'admin__badge--pending';
+            if (pedido.estado === 'completado') badgeClass = 'admin__badge--active';
+            if (pedido.estado === 'cancelado') badgeClass = 'admin__badge--inactive';
+
+            const estadoText = pedido.estado.charAt(0).toUpperCase() + pedido.estado.slice(1);
+
+            tr.innerHTML = `
+                <td data-label="Fecha">${fecha}</td>
+                <td data-label="Cliente">${pedido.cliente_nombre} ${pedido.cliente_apellido}</td>
+                <td data-label="Celular">${pedido.cliente_celular}</td>
+                <td data-label="Producto">${pedido.producto_nombre}</td>
+                <td data-label="Cant.">${pedido.cantidad}</td>
+                <td data-label="Total">S/ ${Number(pedido.total).toFixed(2)}</td>
+                <td data-label="Estado"><span class="admin__badge ${badgeClass}">${estadoText}</span></td>
+                <td>
+                    <div class="admin__tabla-actions">
+                        <button class="admin__tabla-btn admin__tabla-btn--edit pedido-ver-btn">Ver</button>
+                    </div>
+                </td>
+            `;
+
+            tr.querySelector('.pedido-ver-btn').addEventListener('click', () => verPedido(pedido));
+            tablaPedidosBody.appendChild(tr);
+        });
+    }
+
+    function verPedido(pedido) {
+        pedidoActual = pedido;
+
+        const fecha = new Date(pedido.creado_en).toLocaleDateString('es-PE', {
+            day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+        });
+
+        document.getElementById('detalleFecha').textContent = fecha;
+        document.getElementById('detalleEstado').value = pedido.estado;
+        document.getElementById('detalleCliente').textContent = `${pedido.cliente_nombre} ${pedido.cliente_apellido}`;
+        document.getElementById('detalleCelular').textContent = pedido.cliente_celular;
+        document.getElementById('detalleDireccion').textContent = pedido.cliente_direccion;
+        document.getElementById('detalleProducto').textContent = pedido.producto_nombre;
+        document.getElementById('detalleCantidad').textContent = pedido.cantidad;
+        document.getElementById('detallePrecio').textContent = `S/ ${Number(pedido.producto_precio).toFixed(2)}`;
+        document.getElementById('detalleTotal').textContent = `S/ ${Number(pedido.total).toFixed(2)}`;
+
+        if (pedido.cliente_referencia) {
+            document.getElementById('detalleReferencia').textContent = pedido.cliente_referencia;
+            document.getElementById('detalleReferenciaRow').style.display = 'flex';
+        } else {
+            document.getElementById('detalleReferenciaRow').style.display = 'none';
+        }
+
+        pedidoModal.classList.add('active');
+    }
+
+    function cerrarPedidoModal() {
+        pedidoModal.classList.remove('active');
+        pedidoActual = null;
+    }
+
+    pedidoModalClose.addEventListener('click', cerrarPedidoModal);
+    pedidoModalOverlay.addEventListener('click', cerrarPedidoModal);
+    pedidoModalCerrar.addEventListener('click', cerrarPedidoModal);
+
+    pedidoModalGuardar.addEventListener('click', async () => {
+        if (!pedidoActual) return;
+
+        const nuevoEstado = document.getElementById('detalleEstado').value;
+
+        const { error } = await supabaseClient
+            .from('pedidos')
+            .update({ estado: nuevoEstado })
+            .eq('id', pedidoActual.id);
+
+        if (error) {
+            showToast('Error al actualizar pedido.', 'error');
+            return;
+        }
+
+        showToast('Pedido actualizado.', 'success');
+        cerrarPedidoModal();
+        cargarPedidos();
+    });
+
+    filtroPedidoEstado.addEventListener('change', () => cargarPedidos());
+
+    // ============================================================
+    //  TOAST
+    // ============================================================
+
     function showToast(message, type = '') {
         const toast = document.getElementById('toast');
         const toastMessage = document.getElementById('toastMessage');
@@ -389,7 +537,11 @@ window.onAdminReady = async function() {
         }, 3000);
     }
 
-    // Inicializar
+    // ============================================================
+    //  INIT
+    // ============================================================
+
     await cargarCategoriasAdmin();
     await cargarProductosAdmin();
+    await cargarPedidos();
 };

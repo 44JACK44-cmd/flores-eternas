@@ -114,16 +114,117 @@
         <div class="modal__overlay" id="modalOverlay"></div>
         <div class="modal__content">
             <button class="modal__close" id="modalClose">&times;</button>
-            <div class="modal__body">
-                <img src="" alt="" class="modal__image" id="modalImage">
-                <div class="modal__details">
-                    <h3 class="modal__title" id="modalTitle"></h3>
-                    <p class="modal__description" id="modalDescription"></p>
-                    <p class="modal__price" id="modalPrice"></p>
-                    <p class="modal__stock" id="modalStock"></p>
-                    <a href="#" class="modal__cta" id="modalCta" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+
+            <!-- Paso 1: Detalle del producto -->
+            <div class="pedido-paso" id="pasoProducto">
+                <div class="modal__body">
+                    <img src="" alt="" class="modal__image" id="modalImage">
+                    <div class="modal__details">
+                        <h3 class="modal__title" id="modalTitle"></h3>
+                        <p class="modal__description" id="modalDescription"></p>
+                        <p class="modal__price" id="modalPrice"></p>
+                        <p class="modal__stock" id="modalStock"></p>
+                        <div class="pedido-cantidad">
+                            <label>Cantidad:</label>
+                            <div class="pedido-cantidad__ctrl">
+                                <button type="button" class="pedido-cantidad__btn" id="qtyMenos">-</button>
+                                <span class="pedido-cantidad__valor" id="qtyValor">1</span>
+                                <button type="button" class="pedido-cantidad__btn" id="qtyMas">+</button>
+                            </div>
+                        </div>
+                        <button class="modal__cta pedido-btn-siguiente" id="btnHacerPedido">Hacer pedido</button>
+                    </div>
                 </div>
             </div>
+
+            <!-- Paso 2: Datos del cliente -->
+            <div class="pedido-paso" id="pasoDatos" style="display:none;">
+                <div class="pedido-form">
+                    <h3 class="pedido-form__titulo">Datos para la entrega</h3>
+                    <form id="pedidoForm">
+                        <div class="pedido-form__row">
+                            <div class="pedido-form__group">
+                                <label for="pedidoNombre">Nombre *</label>
+                                <input type="text" id="pedidoNombre" required placeholder="Ej: Jack">
+                            </div>
+                            <div class="pedido-form__group">
+                                <label for="pedidoApellido">Apellido *</label>
+                                <input type="text" id="pedidoApellido" required placeholder="Ej: Aymara">
+                            </div>
+                        </div>
+                        <div class="pedido-form__group">
+                            <label for="pedidoCelular">Celular *</label>
+                            <input type="tel" id="pedidoCelular" required placeholder="Ej: 999 999 999">
+                        </div>
+                        <div class="pedido-form__group">
+                            <label for="pedidoDireccion">Dirección *</label>
+                            <input type="text" id="pedidoDireccion" required placeholder="Ej: Av. Los Olivos 123">
+                        </div>
+                        <div class="pedido-form__group">
+                            <label for="pedidoReferencia">Referencia de entrega</label>
+                            <input type="text" id="pedidoReferencia" placeholder="Ej: Frente al parque, casa azul">
+                        </div>
+                        <div class="pedido-form__acciones">
+                            <button type="button" class="admin__btn admin__btn--cancel" id="btnVolverProducto">Volver</button>
+                            <button type="submit" class="admin__btn admin__btn--primary pedido-btn-siguiente">Revisar pedido</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Paso 3: Resumen y confirmar -->
+            <div class="pedido-paso" id="pasoResumen" style="display:none;">
+                <div class="pedido-resumen">
+                    <h3 class="pedido-resumen__titulo">Resumen del pedido</h3>
+                    <div class="pedido-resumen__producto">
+                        <img src="" alt="" class="pedido-resumen__img" id="resumenImg">
+                        <div>
+                            <p class="pedido-resumen__nombre" id="resumenNombre"></p>
+                            <p class="pedido-resumen__cantidad" id="resumenCantidad"></p>
+                        </div>
+                    </div>
+                    <div class="pedido-resumen__datos">
+                        <div class="pedido-resumen__dato">
+                            <span>Cliente:</span>
+                            <span id="resumenCliente"></span>
+                        </div>
+                        <div class="pedido-resumen__dato">
+                            <span>Celular:</span>
+                            <span id="resumenCelular"></span>
+                        </div>
+                        <div class="pedido-resumen__dato">
+                            <span>Dirección:</span>
+                            <span id="resumenDireccion"></span>
+                        </div>
+                        <div class="pedido-resumen__dato" id="resumenReferenciaRow" style="display:none;">
+                            <span>Referencia:</span>
+                            <span id="resumenReferencia"></span>
+                        </div>
+                    </div>
+                    <div class="pedido-resumen__total">
+                        <span>Total a pagar:</span>
+                        <span id="resumenTotal"></span>
+                    </div>
+                    <div class="pedido-resumen__acciones">
+                        <button type="button" class="admin__btn admin__btn--cancel" id="btnVolverDatos">Volver</button>
+                        <button type="button" class="admin__btn admin__btn--primary pedido-btn-confirmar" id="btnConfirmarPedido">Confirmar pedido</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paso 4: Éxito -->
+            <div class="pedido-paso" id="pasoExito" style="display:none;">
+                <div class="pedido-exito">
+                    <div class="pedido-exito__icono">✓</div>
+                    <h3 class="pedido-exito__titulo">¡Pedido registrado!</h3>
+                    <p class="pedido-exito__texto">Tu pedido fue guardado correctamente. Ahora te redirigimos a WhatsApp para finalizar.</p>
+                    <a href="#" class="pedido-exito__whatsapp" id="btnWhatsApp" target="_blank" rel="noopener">
+                        Abrir WhatsApp
+                    </a>
+                    <button type="button" class="admin__btn admin__btn--cancel pedido-exito__volver" id="btnVolverInicio">Volver al catálogo</button>
+                </div>
+            </div>
+
         </div>
     </div>
 

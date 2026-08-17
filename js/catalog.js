@@ -9,30 +9,237 @@
     const modal = document.getElementById('productoModal');
     const modalOverlay = document.getElementById('modalOverlay');
     const modalClose = document.getElementById('modalClose');
+
+    // Paso 1: Producto
     const modalImage = document.getElementById('modalImage');
     const modalTitle = document.getElementById('modalTitle');
     const modalDescription = document.getElementById('modalDescription');
     const modalPrice = document.getElementById('modalPrice');
     const modalStock = document.getElementById('modalStock');
-    const modalCta = document.getElementById('modalCta');
+    const qtyMenos = document.getElementById('qtyMenos');
+    const qtyMas = document.getElementById('qtyMas');
+    const qtyValor = document.getElementById('qtyValor');
+    const btnHacerPedido = document.getElementById('btnHacerPedido');
+
+    // Paso 2: Datos
+    const pedidoForm = document.getElementById('pedidoForm');
+    const pedidoNombre = document.getElementById('pedidoNombre');
+    const pedidoApellido = document.getElementById('pedidoApellido');
+    const pedidoCelular = document.getElementById('pedidoCelular');
+    const pedidoDireccion = document.getElementById('pedidoDireccion');
+    const pedidoReferencia = document.getElementById('pedidoReferencia');
+    const btnVolverProducto = document.getElementById('btnVolverProducto');
+
+    // Paso 3: Resumen
+    const resumenImg = document.getElementById('resumenImg');
+    const resumenNombre = document.getElementById('resumenNombre');
+    const resumenCantidad = document.getElementById('resumenCantidad');
+    const resumenCliente = document.getElementById('resumenCliente');
+    const resumenCelular = document.getElementById('resumenCelular');
+    const resumenDireccion = document.getElementById('resumenDireccion');
+    const resumenReferencia = document.getElementById('resumenReferencia');
+    const resumenReferenciaRow = document.getElementById('resumenReferenciaRow');
+    const resumenTotal = document.getElementById('resumenTotal');
+    const btnVolverDatos = document.getElementById('btnVolverDatos');
+    const btnConfirmarPedido = document.getElementById('btnConfirmarPedido');
+
+    // Paso 4: Éxito
+    const btnWhatsApp = document.getElementById('btnWhatsApp');
+    const btnVolverInicio = document.getElementById('btnVolverInicio');
+
+    // Pasos
+    const pasoProducto = document.getElementById('pasoProducto');
+    const pasoDatos = document.getElementById('pasoDatos');
+    const pasoResumen = document.getElementById('pasoResumen');
+    const pasoExito = document.getElementById('pasoExito');
 
     let todosLosProductos = [];
     let categorias = [];
     let categoriaActual = 'todos';
+    let productoActual = null;
+    let cantidadActual = 1;
 
     // Menu toggle
     menuToggle.addEventListener('click', () => {
         headerNav.classList.toggle('active');
     });
 
-    // Cerrar menú al hacer click en un link
     document.querySelectorAll('.header__menu-link').forEach(link => {
         link.addEventListener('click', () => {
             headerNav.classList.remove('active');
         });
     });
 
-    // Cargar categorías
+    // ---- NAVEGACIÓN DE PASOS ----
+    function mostrarPaso(paso) {
+        pasoProducto.style.display = 'none';
+        pasoDatos.style.display = 'none';
+        pasoResumen.style.display = 'none';
+        pasoExito.style.display = 'none';
+        paso.style.display = 'block';
+    }
+
+    function abrirModal(producto) {
+        productoActual = producto;
+        cantidadActual = 1;
+
+        const imagenUrl = producto.imagen_url || 'https://via.placeholder.com/600x400/f0ebe5/b8860b?text=Sin+imagen';
+        modalImage.src = imagenUrl;
+        modalImage.alt = producto.nombre;
+        modalTitle.textContent = producto.nombre;
+        modalDescription.textContent = producto.descripcion || 'Sin descripción disponible.';
+        modalPrice.textContent = `S/ ${Number(producto.precio).toFixed(2)}`;
+        qtyValor.textContent = '1';
+
+        if (producto.stock === 0) {
+            modalStock.textContent = 'Agotado';
+            modalStock.style.color = 'var(--color-danger)';
+            btnHacerPedido.disabled = true;
+            btnHacerPedido.style.opacity = '0.5';
+        } else if (producto.stock <= 3) {
+            modalStock.textContent = `¡Solo quedan ${producto.stock} unidades!`;
+            modalStock.style.color = 'var(--color-warning)';
+            btnHacerPedido.disabled = false;
+            btnHacerPedido.style.opacity = '1';
+        } else {
+            modalStock.textContent = `Disponible (${producto.stock} en stock)`;
+            modalStock.style.color = 'var(--color-text-light)';
+            btnHacerPedido.disabled = false;
+            btnHacerPedido.style.opacity = '1';
+        }
+
+        mostrarPaso(pasoProducto);
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function cerrarModal() {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    // ---- CANTIDAD ----
+    qtyMenos.addEventListener('click', () => {
+        if (cantidadActual > 1) {
+            cantidadActual--;
+            qtyValor.textContent = cantidadActual;
+        }
+    });
+
+    qtyMas.addEventListener('click', () => {
+        if (productoActual && cantidadActual < productoActual.stock) {
+            cantidadActual++;
+            qtyValor.textContent = cantidadActual;
+        }
+    });
+
+    // ---- PASO 1 → PASO 2 ----
+    btnHacerPedido.addEventListener('click', () => {
+        mostrarPaso(pasoDatos);
+    });
+
+    // ---- PASO 2 → PASO 3 ----
+    pedidoForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const imagenUrl = productoActual.imagen_url || 'https://via.placeholder.com/100x100/f0ebe5/b8860b?text=Img';
+        resumenImg.src = imagenUrl;
+        resumenNombre.textContent = productoActual.nombre;
+        resumenCantidad.textContent = `Cantidad: ${cantidadActual}`;
+        resumenCliente.textContent = `${pedidoNombre.value.trim()} ${pedidoApellido.value.trim()}`;
+        resumenCelular.textContent = pedidoCelular.value.trim();
+        resumenDireccion.textContent = pedidoDireccion.value.trim();
+
+        if (pedidoReferencia.value.trim()) {
+            resumenReferencia.textContent = pedidoReferencia.value.trim();
+            resumenReferenciaRow.style.display = 'flex';
+        } else {
+            resumenReferenciaRow.style.display = 'none';
+        }
+
+        const total = Number(productoActual.precio) * cantidadActual;
+        resumenTotal.textContent = `S/ ${total.toFixed(2)}`;
+
+        mostrarPaso(pasoResumen);
+    });
+
+    // ---- PASO 3 → VOLVER ----
+    btnVolverDatos.addEventListener('click', () => {
+        mostrarPaso(pasoDatos);
+    });
+
+    btnVolverProducto.addEventListener('click', () => {
+        mostrarPaso(pasoProducto);
+    });
+
+    // ---- PASO 3 → CONFIRMAR ----
+    btnConfirmarPedido.addEventListener('click', async () => {
+        btnConfirmarPedido.disabled = true;
+        btnConfirmarPedido.textContent = 'Procesando...';
+
+        const total = Number(productoActual.precio) * cantidadActual;
+
+        const pedido = {
+            cliente_nombre: pedidoNombre.value.trim(),
+            cliente_apellido: pedidoApellido.value.trim(),
+            cliente_celular: pedidoCelular.value.trim(),
+            cliente_direccion: pedidoDireccion.value.trim(),
+            cliente_referencia: pedidoReferencia.value.trim(),
+            producto_id: productoActual.id,
+            producto_nombre: productoActual.nombre,
+            producto_precio: Number(productoActual.precio),
+            cantidad: cantidadActual,
+            total: total,
+            estado: 'pendiente'
+        };
+
+        const { error } = await supabaseClient
+            .from('pedidos')
+            .insert([pedido]);
+
+        if (error) {
+            console.error('Error guardando pedido:', error);
+            btnConfirmarPedido.disabled = false;
+            btnConfirmarPedido.textContent = 'Confirmar pedido';
+            alert('Error al guardar el pedido. Intenta de nuevo.');
+            return;
+        }
+
+        // Mensaje de WhatsApp
+        const refLinea = pedido.referencia ? `\nReferencia: ${pedido.referencia}` : '';
+        const mensaje = encodeURIComponent(
+            `Hola, quiero realizar un pedido en Flores Eternas.\n\n` +
+            `Cliente: ${pedido.cliente_nombre} ${pedido.cliente_apellido}\n` +
+            `Celular: ${pedido.cliente_celular}\n` +
+            `Producto: ${pedido.producto_nombre}\n` +
+            `Cantidad: ${pedido.cantidad}\n` +
+            `Precio unitario: S/ ${pedido.producto_precio.toFixed(2)}\n` +
+            `Total: S/ ${pedido.total.toFixed(2)}\n` +
+            `Dirección: ${pedido.cliente_direccion}${refLinea}`
+        );
+
+        btnWhatsApp.href = `https://wa.me/51999999999?text=${mensaje}`;
+
+        mostrarPaso(pasoExito);
+
+        btnConfirmarPedido.disabled = false;
+        btnConfirmarPedido.textContent = 'Confirmar pedido';
+    });
+
+    // ---- VOLVER AL INICIO ----
+    btnVolverInicio.addEventListener('click', () => {
+        cerrarModal();
+        pedidoForm.reset();
+    });
+
+    // ---- CERRAR MODAL ----
+    modalClose.addEventListener('click', cerrarModal);
+    modalOverlay.addEventListener('click', cerrarModal);
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') cerrarModal();
+    });
+
+    // ---- CATEGORÍAS ----
     async function cargarCategorias() {
         const { data, error } = await supabaseClient
             .from('categorias')
@@ -69,7 +276,7 @@
         });
     }
 
-    // Cargar productos
+    // ---- PRODUCTOS ----
     async function cargarProductos() {
         const { data, error } = await supabaseClient
             .from('productos')
@@ -151,45 +358,7 @@
         });
     }
 
-    // Modal
-    function abrirModal(producto) {
-        const imagenUrl = producto.imagen_url || 'https://via.placeholder.com/600x400/f0ebe5/b8860b?text=Sin+imagen';
-        modalImage.src = imagenUrl;
-        modalImage.alt = producto.nombre;
-        modalTitle.textContent = producto.nombre;
-        modalDescription.textContent = producto.descripcion || 'Sin descripción disponible.';
-        modalPrice.textContent = `S/ ${Number(producto.precio).toFixed(2)}`;
-
-        if (producto.stock === 0) {
-            modalStock.textContent = 'Agotado';
-            modalStock.style.color = 'var(--color-danger)';
-        } else if (producto.stock <= 3) {
-            modalStock.textContent = `¡Solo quedan ${producto.stock} unidades!`;
-            modalStock.style.color = 'var(--color-warning)';
-        } else {
-            modalStock.textContent = `Disponible (${producto.stock} en stock)`;
-            modalStock.style.color = 'var(--color-text-light)';
-        }
-
-        const mensaje = encodeURIComponent(`Hola, me interesa el producto: ${producto.nombre} - S/ ${Number(producto.precio).toFixed(2)}`);
-        modalCta.href = `https://wa.me/51999999999?text=${mensaje}`;
-
-        modal.classList.add('active');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function cerrarModal() {
-        modal.classList.remove('active');
-        document.body.style.overflow = '';
-    }
-
-    modalClose.addEventListener('click', cerrarModal);
-    modalOverlay.addEventListener('click', cerrarModal);
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') cerrarModal();
-    });
-
-    // Buscador
+    // ---- BUSCADOR ----
     btnBuscar.addEventListener('click', () => filtrarYMostrar());
     buscador.addEventListener('keyup', (e) => {
         if (e.key === 'Enter') filtrarYMostrar();
@@ -201,7 +370,7 @@
         debounceTimer = setTimeout(filtrarYMostrar, 300);
     });
 
-    // Smooth scroll para links del menú
+    // Smooth scroll
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
             e.preventDefault();
@@ -212,7 +381,7 @@
         });
     });
 
-    // Inicializar
+    // Init
     async function init() {
         await cargarCategorias();
         await cargarProductos();
