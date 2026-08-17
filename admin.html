@@ -41,102 +41,276 @@
             </div>
         </header>
 
+        <nav class="admin__nav">
+            <button class="admin__nav-btn active" data-seccion="productos">Productos</button>
+            <button class="admin__nav-btn" data-seccion="pedidos">Pedidos</button>
+            <button class="admin__nav-btn" data-seccion="categorias">Categorías</button>
+            <button class="admin__nav-btn" data-seccion="ajustes">Ajustes</button>
+        </nav>
+
         <main class="admin__main">
-            <section class="admin__stats">
-                <div class="admin__stat-card">
-                    <h3>Total Productos</h3>
-                    <p class="admin__stat-number" id="statTotal">0</p>
-                </div>
-                <div class="admin__stat-card">
-                    <h3>Activos</h3>
-                    <p class="admin__stat-number" id="statActivos">0</p>
-                </div>
-                <div class="admin__stat-card">
-                    <h3>Sin Stock</h3>
-                    <p class="admin__stat-number" id="statSinStock">0</p>
-                </div>
-                <div class="admin__stat-card">
-                    <h3>Pedidos Pendientes</h3>
-                    <p class="admin__stat-number admin__stat-number--alert" id="statPendientes">0</p>
-                </div>
-            </section>
 
-            <section class="admin__acciones">
-                <button class="admin__btn admin__btn--primary" id="btnNuevoProducto">
-                    + Nuevo Producto
-                </button>
-                <button class="admin__btn admin__btn--secondary" id="btnGestionarCategorias">
-                    Gestionar Categorías
-                </button>
-            </section>
+            <!-- SECCIÓN: PRODUCTOS -->
+            <div class="admin__seccion" id="seccionProductos">
+                <section class="admin__stats">
+                    <div class="admin__stat-card">
+                        <h3>Total Productos</h3>
+                        <p class="admin__stat-number" id="statTotal">0</p>
+                    </div>
+                    <div class="admin__stat-card">
+                        <h3>Activos</h3>
+                        <p class="admin__stat-number" id="statActivos">0</p>
+                    </div>
+                    <div class="admin__stat-card">
+                        <h3>Sin Stock</h3>
+                        <p class="admin__stat-number" id="statSinStock">0</p>
+                    </div>
+                    <div class="admin__stat-card">
+                        <h3>Pedidos Pendientes</h3>
+                        <p class="admin__stat-number admin__stat-number--alert" id="statPendientes">0</p>
+                    </div>
+                </section>
 
-            <section class="admin__tabla-container">
-                <h2 class="admin__section-title">Productos</h2>
-                <div class="admin__filtros">
-                    <select id="filtroCategoria" class="admin__select">
-                        <option value="todos">Todas las categorías</option>
-                    </select>
-                    <select id="filtroEstado" class="admin__select">
-                        <option value="todos">Todos</option>
-                        <option value="activos">Activos</option>
-                        <option value="inactivos">Inactivos</option>
-                    </select>
-                </div>
-                <table class="admin__tabla" id="tablaProductos">
-                    <thead>
-                        <tr>
-                            <th>Imagen</th>
-                            <th>Nombre</th>
-                            <th>Categoría</th>
-                            <th>Precio</th>
-                            <th>Stock</th>
-                            <th>Estado</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tablaProductosBody">
-                        <tr>
-                            <td colspan="7" class="admin__tabla-loading">Cargando productos...</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </section>
+                <section class="admin__acciones">
+                    <button class="admin__btn admin__btn--primary" id="btnNuevoProducto">+ Nuevo Producto</button>
+                    <button class="admin__btn admin__btn--secondary" id="btnGestionarCategorias" data-nav="categorias">Gestionar Categorías</button>
+                </section>
 
-            <section class="admin__tabla-container" id="seccionPedidos">
-                <div class="admin__pedidos-header">
-                    <h2 class="admin__section-title">Pedidos Recibidos</h2>
+                <section class="admin__tabla-container">
+                    <h2 class="admin__section-title">Productos</h2>
                     <div class="admin__filtros">
-                        <select id="filtroPedidoEstado" class="admin__select">
+                        <select id="filtroCategoria" class="admin__select">
+                            <option value="todos">Todas las categorías</option>
+                        </select>
+                        <select id="filtroEstado" class="admin__select">
                             <option value="todos">Todos</option>
-                            <option value="pendiente">Pendientes</option>
-                            <option value="completado">Completados</option>
-                            <option value="cancelado">Cancelados</option>
+                            <option value="activos">Activos</option>
+                            <option value="inactivos">Inactivos</option>
                         </select>
                     </div>
-                </div>
-                <table class="admin__tabla" id="tablaPedidos">
-                    <thead>
-                        <tr>
-                            <th>Fecha</th>
-                            <th>Cliente</th>
-                            <th>Celular</th>
-                            <th>Producto</th>
-                            <th>Cant.</th>
-                            <th>Total</th>
-                            <th>Estado</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tablaPedidosBody">
-                        <tr>
-                            <td colspan="8" class="admin__tabla-loading">Cargando pedidos...</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </section>
+                    <table class="admin__tabla" id="tablaProductos">
+                        <thead>
+                            <tr>
+                                <th>Imagen</th>
+                                <th>Nombre</th>
+                                <th>Categoría</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaProductosBody">
+                            <tr><td colspan="7" class="admin__tabla-loading">Cargando productos...</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+            </div>
+
+            <!-- SECCIÓN: PEDIDOS -->
+            <div class="admin__seccion" id="seccionPedidos" style="display:none;">
+                <section class="admin__tabla-container">
+                    <div class="admin__pedidos-header">
+                        <h2 class="admin__section-title">Pedidos Recibidos</h2>
+                        <div class="admin__filtros">
+                            <select id="filtroPedidoEstado" class="admin__select">
+                                <option value="todos">Todos</option>
+                                <option value="pendiente">Pendientes</option>
+                                <option value="completado">Completados</option>
+                                <option value="cancelado">Cancelados</option>
+                            </select>
+                        </div>
+                    </div>
+                    <table class="admin__tabla" id="tablaPedidos">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Cliente</th>
+                                <th>Celular</th>
+                                <th>Producto</th>
+                                <th>Cant.</th>
+                                <th>Total</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaPedidosBody">
+                            <tr><td colspan="8" class="admin__tabla-loading">Cargando pedidos...</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+            </div>
+
+            <!-- SECCIÓN: CATEGORÍAS -->
+            <div class="admin__seccion" id="seccionCategorias" style="display:none;">
+                <section class="admin__tabla-container">
+                    <h2 class="admin__section-title">Categorías</h2>
+                    <div class="admin__form-group">
+                        <div class="admin__inline-form">
+                            <input type="text" id="nuevaCategoria" placeholder="Nueva categoría...">
+                            <button type="button" class="admin__btn admin__btn--primary" id="agregarCategoriaBtn">Agregar</button>
+                        </div>
+                    </div>
+                    <ul class="admin__categorias-lista" id="categoriasLista">
+                        <li>Cargando categorías...</li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- SECCIÓN: AJUSTES -->
+            <div class="admin__seccion" id="seccionAjustes" style="display:none;">
+                <section class="admin__tabla-container">
+                    <h2 class="admin__section-title">Ajustes de la Tienda</h2>
+
+                    <div class="ajustes-tabs">
+                        <button class="ajustes-tab active" data-tab="general">General</button>
+                        <button class="ajustes-tab" data-tab="contacto">Contacto</button>
+                        <button class="ajustes-tab" data-tab="nosotros">Sobre Nosotros</button>
+                        <button class="ajustes-tab" data-tab="redes">Redes Sociales</button>
+                        <button class="ajustes-tab" data-tab="apariencia">Apariencia</button>
+                    </div>
+
+                    <form id="ajustesForm" class="ajustes-form">
+
+                        <!-- TAB: GENERAL -->
+                        <div class="ajustes-panel active" id="tabGeneral">
+                            <div class="admin__form-group">
+                                <label for="cfgNombreTienda">Nombre de la tienda</label>
+                                <input type="text" id="cfgNombreTienda" placeholder="Flores Eternas">
+                            </div>
+                            <div class="admin__form-group">
+                                <label for="cfgDescripcionTienda">Descripción corta</label>
+                                <input type="text" id="cfgDescripcionTienda" placeholder="Regalos eternos para momentos inolvidables">
+                            </div>
+                            <div class="admin__form-row">
+                                <div class="admin__form-group">
+                                    <label for="cfgLogo">Logo</label>
+                                    <input type="file" id="cfgLogo" accept="image/*" class="admin__file-input">
+                                    <div class="admin__image-preview" id="logoPreview" style="display:none;">
+                                        <img src="" alt="Logo" id="logoPreviewImg">
+                                        <button type="button" class="admin__btn-remove-image" id="removeLogo">Quitar</button>
+                                    </div>
+                                </div>
+                                <div class="admin__form-group">
+                                    <label for="cfgFavicon">Favicon</label>
+                                    <input type="file" id="cfgFavicon" accept="image/*" class="admin__file-input">
+                                    <div class="admin__image-preview" id="faviconPreview" style="display:none;">
+                                        <img src="" alt="Favicon" id="faviconPreviewImg">
+                                        <button type="button" class="admin__btn-remove-image" id="removeFavicon">Quitar</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="admin__form-group">
+                                <label for="cfgDireccion">Dirección</label>
+                                <input type="text" id="cfgDireccion" placeholder="Lima, Perú">
+                            </div>
+                        </div>
+
+                        <!-- TAB: CONTACTO -->
+                        <div class="ajustes-panel" id="tabContacto">
+                            <div class="admin__form-group">
+                                <label for="cfgWhatsApp">Número de WhatsApp</label>
+                                <input type="tel" id="cfgWhatsApp" placeholder="+51 999 999 999">
+                            </div>
+                            <div class="admin__form-group">
+                                <label for="cfgMensajeWhatsApp">Mensaje automático de WhatsApp</label>
+                                <textarea id="cfgMensajeWhatsApp" rows="2" placeholder="Hola, quiero realizar un pedido en Flores Eternas."></textarea>
+                            </div>
+                            <div class="admin__form-group">
+                                <label for="cfgTelefono">Teléfono</label>
+                                <input type="tel" id="cfgTelefono" placeholder="+51 999 999 999">
+                            </div>
+                            <div class="admin__form-group">
+                                <label for="cfgCorreo">Correo de contacto</label>
+                                <input type="email" id="cfgCorreo" placeholder="contacto@floreseternas.com">
+                            </div>
+                        </div>
+
+                        <!-- TAB: SOBRE NOSOTROS -->
+                        <div class="ajustes-panel" id="tabNosotros">
+                            <div class="admin__form-group">
+                                <label for="cfgTituloNosotros">Título</label>
+                                <input type="text" id="cfgTituloNosotros" placeholder="Sobre Nosotros">
+                            </div>
+                            <div class="admin__form-group">
+                                <label for="cfgTextoNosotros">Descripción</label>
+                                <textarea id="cfgTextoNosotros" rows="4" placeholder="Somos una empresa dedicada a crear detalles especiales..."></textarea>
+                            </div>
+                            <div class="admin__form-group">
+                                <label for="cfgImagenNosotros">Imagen</label>
+                                <input type="file" id="cfgImagenNosotros" accept="image/*" class="admin__file-input">
+                                <div class="admin__image-preview" id="nosotrosPreview" style="display:none;">
+                                    <img src="" alt="Nosotros" id="nosotrosPreviewImg">
+                                    <button type="button" class="admin__btn-remove-image" id="removeNosotros">Quitar</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB: REDES SOCIALES -->
+                        <div class="ajustes-panel" id="tabRedes">
+                            <p class="ajustes-info">Si dejas un campo vacío, ese icono no se mostrará en la página.</p>
+                            <div class="admin__form-group">
+                                <label for="cfgInstagram">Instagram</label>
+                                <input type="url" id="cfgInstagram" placeholder="https://instagram.com/tuusuario">
+                            </div>
+                            <div class="admin__form-group">
+                                <label for="cfgFacebook">Facebook</label>
+                                <input type="url" id="cfgFacebook" placeholder="https://facebook.com/tupagina">
+                            </div>
+                            <div class="admin__form-group">
+                                <label for="cfgTiktok">TikTok</label>
+                                <input type="url" id="cfgTiktok" placeholder="https://tiktok.com/@tuusuario">
+                            </div>
+                        </div>
+
+                        <!-- TAB: APARIENCIA -->
+                        <div class="ajustes-panel" id="tabApariencia">
+                            <div class="admin__form-row">
+                                <div class="admin__form-group">
+                                    <label for="cfgColorPrincipal">Color principal</label>
+                                    <div class="admin__color-input">
+                                        <input type="color" id="cfgColorPrincipal" value="#b8860b">
+                                        <input type="text" id="cfgColorPrincipalHex" value="#b8860b" class="admin__color-hex">
+                                    </div>
+                                </div>
+                                <div class="admin__form-group">
+                                    <label for="cfgColorSecundario">Color secundario</label>
+                                    <div class="admin__color-input">
+                                        <input type="color" id="cfgColorSecundario" value="#2c1810">
+                                        <input type="text" id="cfgColorSecundarioHex" value="#2c1810" class="admin__color-hex">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="admin__form-row">
+                                <div class="admin__form-group">
+                                    <label for="cfgColorBotones">Color de botones</label>
+                                    <div class="admin__color-input">
+                                        <input type="color" id="cfgColorBotones" value="#b8860b">
+                                        <input type="text" id="cfgColorBotonesHex" value="#b8860b" class="admin__color-hex">
+                                    </div>
+                                </div>
+                                <div class="admin__form-group">
+                                    <label for="cfgImagenHero">Imagen principal (Hero)</label>
+                                    <input type="file" id="cfgImagenHero" accept="image/*" class="admin__file-input">
+                                    <div class="admin__image-preview" id="heroPreview" style="display:none;">
+                                        <img src="" alt="Hero" id="heroPreviewImg">
+                                        <button type="button" class="admin__btn-remove-image" id="removeHero">Quitar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ajustes-guardar">
+                            <button type="submit" class="admin__btn admin__btn--primary" id="guardarAjustesBtn">Guardar Cambios</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+
         </main>
     </div>
 
+    <!-- MODAL: PRODUCTO -->
     <div class="modal" id="productoModal">
         <div class="modal__overlay" id="modalOverlay"></div>
         <div class="modal__content modal__content--admin">
@@ -144,7 +318,6 @@
             <h2 class="modal__admin-title" id="modalAdminTitle">Nuevo Producto</h2>
             <form id="productoForm" class="admin__form">
                 <input type="hidden" id="productoId">
-
                 <div class="admin__form-row">
                     <div class="admin__form-group">
                         <label for="productoNombre">Nombre *</label>
@@ -157,12 +330,10 @@
                         </select>
                     </div>
                 </div>
-
                 <div class="admin__form-group">
                     <label for="productoDescripcion">Descripción</label>
                     <textarea id="productoDescripcion" rows="3" placeholder="Descripción del producto..."></textarea>
                 </div>
-
                 <div class="admin__form-row">
                     <div class="admin__form-group">
                         <label for="productoPrecio">Precio (S/) *</label>
@@ -173,7 +344,6 @@
                         <input type="number" id="productoStock" required min="0" placeholder="0">
                     </div>
                 </div>
-
                 <div class="admin__form-group">
                     <label for="productoImagen">Imagen del producto</label>
                     <input type="file" id="productoImagen" accept="image/*" class="admin__file-input">
@@ -182,14 +352,12 @@
                         <button type="button" class="admin__btn-remove-image" id="removeImage">Quitar imagen</button>
                     </div>
                 </div>
-
                 <div class="admin__form-group">
                     <label class="admin__checkbox-label">
                         <input type="checkbox" id="productoActivo" checked>
                         <span>Producto activo (visible en el catálogo)</span>
                     </label>
                 </div>
-
                 <div class="admin__form-actions">
                     <button type="button" class="admin__btn admin__btn--cancel" id="cancelarBtn">Cancelar</button>
                     <button type="submit" class="admin__btn admin__btn--primary" id="guardarBtn">Guardar Producto</button>
@@ -198,25 +366,7 @@
         </div>
     </div>
 
-    <div class="modal" id="categoriaModal">
-        <div class="modal__overlay" id="categoriaModalOverlay"></div>
-        <div class="modal__content modal__content--admin">
-            <button class="modal__close" id="categoriaModalClose">&times;</button>
-            <h2 class="modal__admin-title">Gestionar Categorías</h2>
-
-            <div class="admin__form-group">
-                <div class="admin__inline-form">
-                    <input type="text" id="nuevaCategoria" placeholder="Nueva categoría...">
-                    <button type="button" class="admin__btn admin__btn--primary" id="agregarCategoriaBtn">Agregar</button>
-                </div>
-            </div>
-
-            <ul class="admin__categorias-lista" id="categoriasLista">
-                <li>Cargando categorías...</li>
-            </ul>
-        </div>
-    </div>
-
+    <!-- MODAL: PEDIDO -->
     <div class="modal" id="pedidoModal">
         <div class="modal__overlay" id="pedidoModalOverlay"></div>
         <div class="modal__content modal__content--admin">

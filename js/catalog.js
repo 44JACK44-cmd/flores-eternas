@@ -381,8 +381,73 @@
         });
     });
 
+    // ---- CONFIGURACIÓN DE LA TIENDA ----
+    async function cargarConfiguracion() {
+        const { data, error } = await supabaseClient
+            .from('configuracion_tienda')
+            .select('*')
+            .eq('id', 1)
+            .single();
+
+        if (error || !data) return;
+        const cfg = data;
+
+        // Header
+        if (cfg.nombre_tienda) {
+            const el = document.getElementById('headerNombreTienda');
+            if (el) el.textContent = cfg.nombre_tienda;
+            document.title = cfg.nombre_tienda + ' - Catálogo';
+        }
+        if (cfg.logo_url) {
+            const el = document.getElementById('headerLogoImg');
+            if (el) el.src = cfg.logo_url;
+        }
+
+        // Hero
+        if (cfg.descripcion_tienda) {
+            const el = document.getElementById('heroSubtitle');
+            if (el) el.textContent = cfg.descripcion_tienda;
+        }
+
+        // Nosotros
+        if (cfg.titulo_nosotros) {
+            const el = document.getElementById('nosotrosTitulo');
+            if (el) el.textContent = cfg.titulo_nosotros;
+        }
+        if (cfg.texto_nosotros) {
+            const el = document.getElementById('nosotrosTexto');
+            if (el) el.textContent = cfg.texto_nosotros;
+        }
+
+        // WhatsApp
+        if (cfg.whatsapp) {
+            const waNum = cfg.whatsapp.replace(/[^0-9]/g, '');
+            const el = document.getElementById('contactoWhatsApp');
+            if (el) el.href = 'https://wa.me/' + waNum;
+        }
+
+        // Colores
+        if (cfg.color_principal) {
+            document.documentElement.style.setProperty('--color-primary', cfg.color_principal);
+        }
+        if (cfg.color_secundario) {
+            document.documentElement.style.setProperty('--color-secondary', cfg.color_secundario);
+        }
+        if (cfg.color_botones) {
+            document.documentElement.style.setProperty('--color-primary', cfg.color_botones);
+        }
+
+        // Favicon
+        if (cfg.favicon_url) {
+            let link = document.querySelector("link[rel~='icon']");
+            if (!link) { link = document.createElement('link'); link.rel = 'icon'; document.head.appendChild(link); }
+            link.href = cfg.favicon_url;
+        }
+    }
+
     // Init
     async function init() {
+        await cargarConfiguracion();
         await cargarCategorias();
         await cargarProductos();
     }
