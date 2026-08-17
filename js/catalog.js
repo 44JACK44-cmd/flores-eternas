@@ -382,15 +382,8 @@
     });
 
     // ---- CONFIGURACIÓN DE LA TIENDA ----
-    async function cargarConfiguracion() {
-        const { data, error } = await supabaseClient
-            .from('configuracion_tienda')
-            .select('*')
-            .eq('id', 1)
-            .single();
-
-        if (error || !data) return;
-        const cfg = data;
+    function aplicarConfiguracion(cfg) {
+        if (!cfg) return;
 
         // Header
         if (cfg.nombre_tienda) {
@@ -427,14 +420,11 @@
         }
 
         // Colores
-        if (cfg.color_principal) {
-            document.documentElement.style.setProperty('--color-primary', cfg.color_principal);
+        if (cfg.color_botones) {
+            document.documentElement.style.setProperty('--color-primary', cfg.color_botones);
         }
         if (cfg.color_secundario) {
             document.documentElement.style.setProperty('--color-secondary', cfg.color_secundario);
-        }
-        if (cfg.color_botones) {
-            document.documentElement.style.setProperty('--color-primary', cfg.color_botones);
         }
 
         // Favicon
@@ -444,6 +434,53 @@
             link.href = cfg.favicon_url;
         }
     }
+
+    async function cargarConfiguracion() {
+        const { data, error } = await supabaseClient
+            .from('configuracion_tienda')
+            .select('*')
+            .eq('id', 1)
+            .single();
+
+        if (error || !data) return;
+        aplicarConfiguracion(data);
+    }
+
+    // ---- TIEMPO REAL: CONFIGURACIÓN ----
+    supabaseClient
+        .channel('config-cambios')
+        .on('postgres_changes', {
+            event: 'UPDATE',
+            schema: 'public',
+            table: 'configuracion_tienda'
+        }, (payload) => {
+            aplicarConfiguracion(payload.new);
+        })
+        .subscribe();
+
+    // ---- TIEMPO REAL: PRODUCTOS ----
+    supabaseClient
+        .channel('productos-cambios')
+        .on('postgres_changes', {
+            event: '*',
+            schema: 'public',
+            table: 'productos'
+        }, () => {
+            cargarProductos();
+        })
+        .subscribe();
+
+    // ---- TIEMPO REAL: CATEGORÍAS ----
+    supabaseClient
+        .channel('categorias-cambios')
+        .on('postgres_changes', {
+            event: '*',
+            schema: 'public',
+            table: 'categorias'
+        }, () => {
+            cargarCategorias().then(() => filtrarYMostrar());
+        })
+        .subscribe();
 
     // Init
     async function init() {
