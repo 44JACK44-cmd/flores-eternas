@@ -448,8 +448,54 @@ window.onAdminReady = async function() {
     });
 
     // ============================================================
+    //  APLICAR CONFIGURACIÓN AL ADMIN
+    // ============================================================
+    function aplicarConfigAdmin(cfg) {
+        if (!cfg) return;
+        if (cfg.nombre_tienda) {
+            const el = document.querySelector('.admin__title');
+            if (el) el.textContent = cfg.nombre_tienda + ' - Admin';
+            document.title = cfg.nombre_tienda + ' - Administración';
+        }
+        if (cfg.logo_url) {
+            const els = document.querySelectorAll('.admin__logo, .login__logo');
+            els.forEach(el => el.src = cfg.logo_url);
+        }
+        if (cfg.favicon_url) {
+            let link = document.querySelector("link[rel~='icon']");
+            if (!link) { link = document.createElement('link'); link.rel = 'icon'; document.head.appendChild(link); }
+            link.href = cfg.favicon_url;
+        }
+        if (cfg.color_botones) {
+            document.documentElement.style.setProperty('--color-primary', cfg.color_botones);
+        }
+        if (cfg.color_secundario) {
+            document.documentElement.style.setProperty('--color-secondary', cfg.color_secundario);
+        }
+    }
+
+    async function cargarConfigAdmin() {
+        const { data, error } = await supabaseClient.from('configuracion_tienda').select('*').eq('id', 1).single();
+        if (error || !data) return;
+        aplicarConfigAdmin(data);
+    }
+
+    // Tiempo real: configuración
+    supabaseClient
+        .channel('admin-config-cambios')
+        .on('postgres_changes', {
+            event: 'UPDATE',
+            schema: 'public',
+            table: 'configuracion_tienda'
+        }, (payload) => {
+            aplicarConfigAdmin(payload.new);
+        })
+        .subscribe();
+
+    // ============================================================
     //  INIT
     // ============================================================
+    await cargarConfigAdmin();
     await cargarCategoriasAdmin();
     await cargarProductosAdmin();
     await cargarPedidos();
